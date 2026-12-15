@@ -59,6 +59,8 @@ Developers: see [DATABASE_COMPATIBILITY.md](docs/DATABASE_COMPATIBILITY.md).
 
 ## Licence
 
+Copyright (C) 2026 Francesco E. Maesano (SismoLab-3D, INGV)
+
 TectoniQ-Lite is free software, released under the [GNU General Public License, version 3 (GPL-3.0)](LICENSE). You may use, study, change and redistribute it under the terms of that licence. If you distribute a modified version, it must be released under the same licence with its source code. The software comes with no warranty.
 
 ## Contact
