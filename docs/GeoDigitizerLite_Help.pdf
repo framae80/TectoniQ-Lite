@@ -1,0 +1,256 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3474 >>
+stream
+BT /F2 18.00 Tf 52.00 778.00 Td (GeoDigitizer Lite - User Manual) Tj ET
+BT /F2 14.00 Tf 52.00 738.00 Td (1. Plugin purpose) Tj ET
+BT /F1 10.50 Tf 52.00 716.00 Td (GeoDigitizer Lite is a QGIS plugin designed to digitize geological or geophysical) Tj ET
+BT /F1 10.50 Tf 52.00 702.00 Td (raster sections directly into 3D map space. The plugin links a section image to a) Tj ET
+BT /F1 10.50 Tf 52.00 688.00 Td (linear trace on the map, calibrates the relationship between pixels, distance along) Tj ET
+BT /F1 10.50 Tf 52.00 674.00 Td (section, and elevation, and stores digitized objects both in the 2D section view and) Tj ET
+BT /F1 10.50 Tf 52.00 660.00 Td (in the real 3D map.) Tj ET
+BT /F2 14.00 Tf 52.00 632.00 Td (2. Minimum operating requirements) Tj ET
+BT /F1 10.50 Tf 58.00 610.00 Td (- QGIS 3.x.) Tj ET
+BT /F1 10.50 Tf 58.00 594.00 Td (- An active linear vector layer in QGIS, used to select the section trace.) Tj ET
+BT /F1 10.50 Tf 58.00 578.00 Td (- A raster image of the section, for example PNG, JPG, or TIF.) Tj ET
+BT /F1 10.50 Tf 58.00 562.00 Td (- A workspace folder where the plugin can create configuration files and a working) Tj ET
+BT /F1 10.50 Tf 58.00 548.00 Td (  GeoPackage.) Tj ET
+BT /F2 14.00 Tf 52.00 524.00 Td (3. General workflow logic) Tj ET
+BT /F1 10.50 Tf 52.00 502.00 Td (The plugin workflow is organized in five main steps.) Tj ET
+BT /F1 10.50 Tf 58.00 482.00 Td (- Create or open the workspace.) Tj ET
+BT /F1 10.50 Tf 58.00 466.00 Td (- Define the section trace from a linear geometry already available on the map.) Tj ET
+BT /F1 10.50 Tf 58.00 450.00 Td (- Load the section image and perform geometric calibration.) Tj ET
+BT /F1 10.50 Tf 58.00 434.00 Td (- Digitize or edit interpreted objects.) Tj ET
+BT /F1 10.50 Tf 58.00 418.00 Td (- Export and reuse the data in QGIS or external software.) Tj ET
+BT /F2 14.00 Tf 52.00 394.00 Td (4. Plugin interface) Tj ET
+BT /F1 10.50 Tf 52.00 372.00 Td (The main panel is organized into five tabs.) Tj ET
+BT /F1 10.50 Tf 58.00 352.00 Td (- `1. Workspace`) Tj ET
+BT /F1 10.50 Tf 58.00 336.00 Td (- `2. Calibration`) Tj ET
+BT /F1 10.50 Tf 58.00 320.00 Td (- `3. Digitize`) Tj ET
+BT /F1 10.50 Tf 58.00 304.00 Td (- `4. Utilities`) Tj ET
+BT /F1 10.50 Tf 58.00 288.00 Td (- `5. About`) Tj ET
+BT /F1 10.50 Tf 52.00 272.00 Td (The plugin also uses a dedicated floating window, called the Section Window, which) Tj ET
+BT /F1 10.50 Tf 52.00 258.00 Td (displays the section image and hosts the interactive tools for drawing, measuring,) Tj ET
+BT /F1 10.50 Tf 52.00 244.00 Td (snapping, grid display, and visual inspection.) Tj ET
+BT /F2 14.00 Tf 52.00 216.00 Td (5. Workspace) Tj ET
+BT /F1 10.50 Tf 52.00 194.00 Td (The `Set / Open Workspace` button defines the project working folder. On first use,) Tj ET
+BT /F1 10.50 Tf 52.00 180.00 Td (the plugin creates the `shp`, `raster`, and `symbol` subfolders, and uses the) Tj ET
+BT /F1 10.50 Tf 52.00 166.00 Td (workspace to manage configuration files and the geometry GeoPackage.) Tj ET
+BT /F1 10.50 Tf 52.00 146.00 Td (The workspace mainly relies on these files:) Tj ET
+BT /F1 10.50 Tf 58.00 126.00 Td (- `workspace_config.json`: stores the stratigraphic scheme, symbology, sections,) Tj ET
+BT /F1 10.50 Tf 58.00 112.00 Td (  and calibration parameters.) Tj ET
+BT /F1 10.50 Tf 58.00 96.00 Td (- `geosection_data.gpkg`: stores the digitized lines in two representations, a 2D) Tj ET
+BT /F1 10.50 Tf 58.00 82.00 Td (  section view and a 3D map representation.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3766 >>
+stream
+BT /F2 14.00 Tf 52.00 774.00 Td (6. Geological scheme definition) Tj ET
+BT /F1 10.50 Tf 52.00 752.00 Td (In the `Workspace` tab, it is possible to configure the logical elements that guide) Tj ET
+BT /F1 10.50 Tf 52.00 738.00 Td (digitizing.) Tj ET
+BT /F1 10.50 Tf 58.00 718.00 Td (- Horizons \(Lines\): horizon name, line color, line thickness.) Tj ET
+BT /F1 10.50 Tf 58.00 702.00 Td (- Stratigraphic Units \(Polygons\): unit name, bottom horizon, fill color.) Tj ET
+BT /F1 10.50 Tf 58.00 686.00 Td (- Fault Symbology: line width and colors for `normal`, `reverse`, `strike slip`,) Tj ET
+BT /F1 10.50 Tf 58.00 672.00 Td (  and `undefined` faults.) Tj ET
+BT /F1 10.50 Tf 52.00 656.00 Td (These settings are used both to organize the work and to apply a consistent visual) Tj ET
+BT /F1 10.50 Tf 52.00 642.00 Td (style to the digitized geometries.) Tj ET
+BT /F2 14.00 Tf 52.00 614.00 Td (7. Section definition) Tj ET
+BT /F1 10.50 Tf 52.00 592.00 Td (To add a section to the workspace:) Tj ET
+BT /F1 10.50 Tf 52.00 572.00 Td (1. activate `Select Trace on Canvas`; 2. make sure a linear vector layer is active in) Tj ET
+BT /F1 10.50 Tf 52.00 558.00 Td (QGIS; 3. click the correct trace on the map; 4. choose the ID field to use as) Tj ET
+BT /F1 10.50 Tf 52.00 544.00 Td (identifier; 5. press `Add Section to Workspace`.) Tj ET
+BT /F1 10.50 Tf 52.00 524.00 Td (The plugin stores the trace geometry in WKT format inside the workspace) Tj ET
+BT /F1 10.50 Tf 52.00 510.00 Td (configuration. This allows the section to be reopened even if the original layer is) Tj ET
+BT /F1 10.50 Tf 52.00 496.00 Td (no longer active, although keeping the original trace in the project is still) Tj ET
+BT /F1 10.50 Tf 52.00 482.00 Td (recommended.) Tj ET
+BT /F2 14.00 Tf 52.00 454.00 Td (8. Loading the section image) Tj ET
+BT /F1 10.50 Tf 52.00 432.00 Td (In the `Calibration` tab, select the target section and use `Load Image` to associate) Tj ET
+BT /F1 10.50 Tf 52.00 418.00 Td (the raster with that section. If the section has already been calibrated, the plugin) Tj ET
+BT /F1 10.50 Tf 52.00 404.00 Td (warns that loading a new image will reset the previous calibration.) Tj ET
+BT /F1 10.50 Tf 52.00 384.00 Td (Once the image is available, the plugin shows it in the Section Window and prepares) Tj ET
+BT /F1 10.50 Tf 52.00 370.00 Td (the graphic scene for the next steps.) Tj ET
+BT /F2 14.00 Tf 52.00 342.00 Td (9. Calibration) Tj ET
+BT /F1 10.50 Tf 52.00 320.00 Td (Calibration defines the transformation between image coordinates and geological) Tj ET
+BT /F1 10.50 Tf 52.00 306.00 Td (coordinates.) Tj ET
+BT /F1 10.50 Tf 52.00 286.00 Td (The available buttons are:) Tj ET
+BT /F1 10.50 Tf 58.00 266.00 Td (- `Start \(A\)`: start point of the trace along the image X axis.) Tj ET
+BT /F1 10.50 Tf 58.00 250.00 Td (- `End \(B\)`: end point of the trace along the image X axis.) Tj ET
+BT /F1 10.50 Tf 58.00 234.00 Td (- `Ref Z1`: first elevation reference.) Tj ET
+BT /F1 10.50 Tf 58.00 218.00 Td (- `Ref Z2`: second elevation reference.) Tj ET
+BT /F1 10.50 Tf 52.00 202.00 Td (The operator should:) Tj ET
+BT /F1 10.50 Tf 52.00 182.00 Td (1. choose the two horizontal points in the image that represent the beginning and end) Tj ET
+BT /F1 10.50 Tf 52.00 168.00 Td (of the section; 2. choose two vertical references corresponding to known elevations;) Tj ET
+BT /F1 10.50 Tf 52.00 154.00 Td (3. enter the numerical values of `Z1` and `Z2`; 4. press `Approve Calibration & Scale) Tj ET
+BT /F1 10.50 Tf 52.00 140.00 Td (Image`.) Tj ET
+BT /F1 10.50 Tf 52.00 120.00 Td (Once the section is calibrated, the plugin:) Tj ET
+BT /F1 10.50 Tf 58.00 100.00 Td (- computes the pixel-to-distance ratio along the trace;) Tj ET
+BT /F1 10.50 Tf 58.00 84.00 Td (- computes the pixel-to-elevation ratio;) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3523 >>
+stream
+BT /F1 10.50 Tf 58.00 782.00 Td (- applies the correct vertical scaling to the view;) Tj ET
+BT /F1 10.50 Tf 58.00 766.00 Td (- draws a metric grid on the section;) Tj ET
+BT /F1 10.50 Tf 58.00 750.00 Td (- enables the digitizing tools;) Tj ET
+BT /F1 10.50 Tf 58.00 734.00 Td (- saves the transformation parameters into the workspace.) Tj ET
+BT /F2 14.00 Tf 52.00 710.00 Td (10. Data flip and view flip) Tj ET
+BT /F1 10.50 Tf 52.00 688.00 Td (The plugin distinguishes between two concepts.) Tj ET
+BT /F1 10.50 Tf 58.00 668.00 Td (- `Inverti Direzione X \(Flip Section\)`: mathematically reverses the distance) Tj ET
+BT /F1 10.50 Tf 58.00 654.00 Td (  direction along the section. The geometries in the GeoPackage are not rewritten;) Tj ET
+BT /F1 10.50 Tf 58.00 640.00 Td (  only the transformation logic is updated.) Tj ET
+BT /F1 10.50 Tf 58.00 624.00 Td (- `Flip View`: mirrors only the visual display in the Section Window. It is meant) Tj ET
+BT /F1 10.50 Tf 58.00 610.00 Td (  for visual inspection and does not alter the data.) Tj ET
+BT /F1 10.50 Tf 52.00 594.00 Td (This distinction is important because it avoids destructive modifications of the) Tj ET
+BT /F1 10.50 Tf 52.00 580.00 Td (dataset.) Tj ET
+BT /F2 14.00 Tf 52.00 552.00 Td (11. Digitizing) Tj ET
+BT /F1 10.50 Tf 52.00 530.00 Td (In the `Digitize` tab, select the active section and choose the operating mode.) Tj ET
+BT /F1 10.50 Tf 58.00 510.00 Td (- `Draw New`: creates new geometries.) Tj ET
+BT /F1 10.50 Tf 58.00 494.00 Td (- `Select / Edit`: selects and edits existing geometries.) Tj ET
+BT /F1 10.50 Tf 52.00 478.00 Td (For drawing new lines, the available feature types are:) Tj ET
+BT /F1 10.50 Tf 58.00 458.00 Td (- `Fault \(F\)`) Tj ET
+BT /F1 10.50 Tf 58.00 442.00 Td (- `Horizon \(H\)`) Tj ET
+BT /F1 10.50 Tf 58.00 426.00 Td (- `Line \(L\)`) Tj ET
+BT /F1 10.50 Tf 52.00 410.00 Td (If a fault is being drawn, the kinematics can be specified. If a horizon is being) Tj ET
+BT /F1 10.50 Tf 52.00 396.00 Td (drawn, it can be associated with a stratigraphic name defined in the workspace.) Tj ET
+BT /F1 10.50 Tf 52.00 376.00 Td (Using `Start Digitizing`, the plugin enters acquisition mode.) Tj ET
+BT /F2 14.00 Tf 52.00 348.00 Td (12. Interactions in the Section Window) Tj ET
+BT /F1 10.50 Tf 52.00 326.00 Td (The main interactions are the following.) Tj ET
+BT /F1 10.50 Tf 58.00 306.00 Td (- Mouse wheel: zoom.) Tj ET
+BT /F1 10.50 Tf 58.00 290.00 Td (- Middle mouse button: pan the view.) Tj ET
+BT /F1 10.50 Tf 58.00 274.00 Td (- Left click in draw mode: add a vertex.) Tj ET
+BT /F1 10.50 Tf 58.00 258.00 Td (- Right click in draw mode: close and save the current geometry.) Tj ET
+BT /F1 10.50 Tf 58.00 242.00 Td (- Snapping enabled: snap to existing vertices or segments.) Tj ET
+BT /F1 10.50 Tf 58.00 226.00 Td (- Grid: can be shown or hidden.) Tj ET
+BT /F1 10.50 Tf 58.00 210.00 Td (- Ruler: measures total distance, horizontal component, and vertical component) Tj ET
+BT /F1 10.50 Tf 58.00 196.00 Td (  directly in geological units.) Tj ET
+BT /F1 10.50 Tf 52.00 180.00 Td (While the mouse moves, the plugin also updates a marker in the QGIS map canvas, so) Tj ET
+BT /F1 10.50 Tf 52.00 166.00 Td (the real-world position of the point under the cursor is visible once projected onto) Tj ET
+BT /F1 10.50 Tf 52.00 152.00 Td (the 3D trace.) Tj ET
+BT /F2 14.00 Tf 52.00 124.00 Td (13. Geometry attributes) Tj ET
+BT /F1 10.50 Tf 52.00 102.00 Td (When a line is saved, the plugin opens a dialog to enter:) Tj ET
+BT /F1 10.50 Tf 58.00 82.00 Td (- `Name`) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3395 >>
+stream
+BT /F1 10.50 Tf 58.00 782.00 Td (- `Description`) Tj ET
+BT /F1 10.50 Tf 52.00 766.00 Td (It also automatically stores:) Tj ET
+BT /F1 10.50 Tf 58.00 746.00 Td (- `Section`) Tj ET
+BT /F1 10.50 Tf 58.00 730.00 Td (- `Type`) Tj ET
+BT /F1 10.50 Tf 58.00 714.00 Td (- `Kinematics`) Tj ET
+BT /F1 10.50 Tf 58.00 698.00 Td (- `Horizon`) Tj ET
+BT /F1 10.50 Tf 52.00 682.00 Td (Each geometry is stored in parallel:) Tj ET
+BT /F1 10.50 Tf 58.00 662.00 Td (- in `Digitized_Section_2D`, with distance-elevation coordinates;) Tj ET
+BT /F1 10.50 Tf 58.00 646.00 Td (- in `Digitized_Map_3D`, with real X, Y, Z coordinates.) Tj ET
+BT /F2 14.00 Tf 52.00 622.00 Td (14. Editing existing geometries) Tj ET
+BT /F1 10.50 Tf 52.00 600.00 Td (In `Select / Edit` mode, several operations are available.) Tj ET
+BT /F1 10.50 Tf 58.00 580.00 Td (- Left click on a line: select it.) Tj ET
+BT /F1 10.50 Tf 58.00 564.00 Td (- `Ctrl + click` on a second line: multi-selection for join operations.) Tj ET
+BT /F1 10.50 Tf 58.00 548.00 Td (- Dragging the edit handles: move a vertex.) Tj ET
+BT /F1 10.50 Tf 58.00 532.00 Td (- Double click on a segment: insert a new vertex.) Tj ET
+BT /F1 10.50 Tf 58.00 516.00 Td (- Right click on an edit handle: delete the vertex.) Tj ET
+BT /F1 10.50 Tf 58.00 500.00 Td (- `Delete Selected Line`: delete the selected line.) Tj ET
+BT /F1 10.50 Tf 58.00 484.00 Td (- `Resample Line`: resample the line at a regular step.) Tj ET
+BT /F1 10.50 Tf 58.00 468.00 Td (- `Join Selected Lines`: merge two lines into a single geometry.) Tj ET
+BT /F1 10.50 Tf 52.00 452.00 Td (Each modification is projected and updated both in the 2D representation and in the) Tj ET
+BT /F1 10.50 Tf 52.00 438.00 Td (corresponding 3D geometry.) Tj ET
+BT /F2 14.00 Tf 52.00 410.00 Td (15. Resampling) Tj ET
+BT /F1 10.50 Tf 52.00 388.00 Td (The `Resample Line` command inserts vertices at a regular interval expressed in) Tj ET
+BT /F1 10.50 Tf 52.00 374.00 Td (meters along the 2D section geometry. After resampling, the plugin reconstructs the) Tj ET
+BT /F1 10.50 Tf 52.00 360.00 Td (corresponding 3D geometry using the active section transformation.) Tj ET
+BT /F2 14.00 Tf 52.00 332.00 Td (16. FaultStudio export) Tj ET
+BT /F1 10.50 Tf 52.00 310.00 Td (In the `Utilities` tab, the `Expot for FaultStudio` command exports selected objects) Tj ET
+BT /F1 10.50 Tf 52.00 296.00 Td (as vertex points in WGS84 coordinates. The plugin:) Tj ET
+BT /F1 10.50 Tf 58.00 276.00 Td (- lists the available digitized lines;) Tj ET
+BT /F1 10.50 Tf 58.00 260.00 Td (- allows multiple selection;) Tj ET
+BT /F1 10.50 Tf 58.00 244.00 Td (- converts vertices from the project CRS to `EPSG:4326`;) Tj ET
+BT /F1 10.50 Tf 58.00 228.00 Td (- writes a point shapefile compatible with the FaultStudio workflow.) Tj ET
+BT /F2 14.00 Tf 52.00 204.00 Td (17. What is saved and when) Tj ET
+BT /F1 10.50 Tf 52.00 182.00 Td (Workspace settings are saved to JSON using `Save Workspace`.) Tj ET
+BT /F1 10.50 Tf 52.00 162.00 Td (Geometries are saved to the GeoPackage through standard editing and commit) Tj ET
+BT /F1 10.50 Tf 52.00 148.00 Td (operations. In practice, when a geometry is added or modified, the plugin updates the) Tj ET
+BT /F1 10.50 Tf 52.00 134.00 Td (GeoPackage immediately.) Tj ET
+BT /F2 14.00 Tf 52.00 106.00 Td (18. Usage recommendations) Tj ET
+BT /F1 10.50 Tf 58.00 84.00 Td (- Define section traces first, then associate the images.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2134 >>
+stream
+BT /F1 10.50 Tf 58.00 782.00 Td (- Always calibrate with points that are well separated, both horizontally and) Tj ET
+BT /F1 10.50 Tf 58.00 768.00 Td (  vertically.) Tj ET
+BT /F1 10.50 Tf 58.00 752.00 Td (- Keep snapping enabled during complex interpretive digitizing.) Tj ET
+BT /F1 10.50 Tf 58.00 736.00 Td (- Use `Flip Section` only if the section orientation is reversed relative to the) Tj ET
+BT /F1 10.50 Tf 58.00 722.00 Td (  trace.) Tj ET
+BT /F1 10.50 Tf 58.00 706.00 Td (- Use `Flip View` only for reading convenience.) Tj ET
+BT /F1 10.50 Tf 58.00 690.00 Td (- Save the workspace after every update of the stratigraphic scheme or section) Tj ET
+BT /F1 10.50 Tf 58.00 676.00 Td (  list.) Tj ET
+BT /F2 14.00 Tf 52.00 652.00 Td (19. Current operational limitations) Tj ET
+BT /F1 10.50 Tf 58.00 630.00 Td (- Trace selection requires the active QGIS layer to be a linear vector layer.) Tj ET
+BT /F1 10.50 Tf 58.00 614.00 Td (- The plugin fully supports line digitizing; the stratigraphic unit table is) Tj ET
+BT /F1 10.50 Tf 58.00 600.00 Td (  currently useful as a configuration base, but does not yet represent a complete) Tj ET
+BT /F1 10.50 Tf 58.00 586.00 Td (  polygon workflow in the present code state.) Tj ET
+BT /F1 10.50 Tf 58.00 570.00 Td (- Some buttons display shortcut hints in their labels, but the reliable workflow) Tj ET
+BT /F1 10.50 Tf 58.00 556.00 Td (  is the one based on the graphical controls and mouse interactions described) Tj ET
+BT /F1 10.50 Tf 58.00 542.00 Td (  above.) Tj ET
+BT /F2 14.00 Tf 52.00 518.00 Td (20. Summary) Tj ET
+BT /F1 10.50 Tf 52.00 496.00 Td (GeoDigitizer Lite is designed to turn a raster section into a georeferenced) Tj ET
+BT /F1 10.50 Tf 52.00 482.00 Td (interpretation environment tied to a real map trace, while keeping together a 2D) Tj ET
+BT /F1 10.50 Tf 52.00 468.00 Td (section view and a consistent 3D representation in geographic space. Its main) Tj ET
+BT /F1 10.50 Tf 52.00 454.00 Td (strength is the combination of straightforward calibration, assisted digitizing,) Tj ET
+BT /F1 10.50 Tf 52.00 440.00 Td (geometry editing, and immediate projection into map space.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000148 00000 n 
+0000000218 00000 n 
+0000000293 00000 n 
+0000003819 00000 n 
+0000003955 00000 n 
+0000007773 00000 n 
+0000007909 00000 n 
+0000011484 00000 n 
+0000011621 00000 n 
+0000015069 00000 n 
+0000015207 00000 n 
+0000017394 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+17532
+%%EOF

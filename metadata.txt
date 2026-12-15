@@ -1,0 +1,13 @@
+[general]
+name=TectoniQ-Lite
+qgisMinimumVersion=3.0
+description=Lightweight environment for geological cross-sections with QGIS-native tools only.
+version=0.4.3
+author=SismoLab-3D (F. Maesano)
+email=francesco.maesano@ingv.it
+about=TectoniQ-Lite focuses on geological sections and shared workspaces compatible with TectoniQ-3D, using only default QGIS libraries. Horizons, units and fault systems are defined in the same geological database as TectoniQ-3D (gm_* tables of the workspace GeoPackage); every digitized line is linked to its object (ObjectUID).
+tracker=
+repository=
+icon=icon.png
+experimental=True
+changelog=0.4.3 (2026-12-15): fix moving a vertex in the section window (the vertex stayed attached to the pointer and was not saved; a dragged line no longer snaps to itself). 0.4.2 (2026-12-14): no spurious 'Missing Geometry' message when adding a section (as fixed in TectoniQ-3D). 0.4.1 (2026-12-04): fix a QGIS crash when opening a workspace whose layers were in edit mode (no silent rollback any more; layer selection handled after the QGIS operation; layer signals disconnected at plugin unload). 0.4 (2026-12-04): Objects tab as in TectoniQ-3D (horizons, faults, generic lines, dips by database object; 2D visibility; move to another database entry; delete) and one selection shared by the Objects tab, the section window and the QGIS map, with highlight. 0.3 (2026-12-04): digitizing on the map with elevation from a DEM (or a default Z), map dips (as TectoniQ-3D), FaultStudio export rewritten (integer faultId per database object, section and map lines and fault dips together, dips as poor points). 0.2 (2026-12-03): geological database shared with TectoniQ-3D (gm_* tables, ObjectUID, Define Database window, fault systems and per-fault colours, migration of older workspaces); workspace_config.json keeps the keys written by TectoniQ-3D; map Z of positive-down sections as TectoniQ-3D (datum - value).
