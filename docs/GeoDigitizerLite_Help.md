@@ -1,41 +1,40 @@
-# GeoDigitizer Lite - User Manual
+# TectoniQ-Lite - User Manual
 
-## 1. Plugin purpose
+Version 0.4.3
 
-GeoDigitizer Lite is a QGIS plugin designed to digitize geological or geophysical raster sections directly into 3D map space. The plugin links a section image to a linear trace on the map, calibrates the relationship between pixels, distance along section, and elevation, and stores digitized objects both in the 2D section view and in the real 3D map.
+## 1. What the plugin does
 
-## 2. Minimum operating requirements
+TectoniQ-Lite is a QGIS plugin for digitizing geological cross-sections. It links the image of a section to its trace on the map, calibrates the relation between pixels, distance along the section and elevation, and stores every interpreted line twice: in the section, and on the map with real X, Y and Z coordinates. Lines and dips can also be digitized directly on the map, with the elevation read from a DEM.
 
-- QGIS 3.x.
-- An active linear vector layer in QGIS, used to select the section trace.
-- A raster image of the section, for example PNG, JPG, or TIF.
-- A workspace folder where the plugin can create configuration files and a working GeoPackage.
+It uses only what QGIS already provides: no other software has to be installed. Its workspaces are shared with TectoniQ-3D, the full version of the plugin, and the same workspace can be opened with either.
 
-## 3. General workflow logic
+## 2. Requirements
 
-The plugin workflow is organized in five main steps.
+- QGIS 3 (tested on Windows with QGIS 3.40 and 3.44 LTR).
+- A line vector layer with the section traces.
+- An image of each section (PNG, JPG or TIF).
+- A folder for the workspace.
+- Optional: a DEM loaded in the QGIS project, to digitize on the map.
 
-- Create or open the workspace.
-- Define the section trace from a linear geometry already available on the map.
-- Load the section image and perform geometric calibration.
-- Digitize or edit interpreted objects.
-- Export and reuse the data in QGIS or external software.
+## 3. Workflow
 
-## 4. Plugin interface
+1. Create or open a workspace (`1. Workspace`).
+2. Define the horizons, units and faults in the database (`Define Database...`).
+3. Add the sections from their traces on the map.
+4. Load the image of each section and calibrate it (`2. Calibration`).
+5. Digitize in the section window or on the map (`3. Digitize`).
+6. Check, select and reorganise the lines (`4. Objects`).
+7. Export to FaultStudio (`5. Utilities`), or use the layers directly in QGIS or TectoniQ-3D.
 
-The main panel is organized into five tabs.
+## 4. Interface
 
-- `1. Workspace`
-- `2. Calibration`
-- `3. Digitize`
-- `4. Utilities`
-- `5. About`
+The panel has six tabs: `1. Workspace`, `2. Calibration`, `3. Digitize`, `4. Objects`, `5. Utilities` and `6. About`.
 
-The plugin also uses a dedicated floating window, called the Section Window, which displays the section image and hosts the interactive tools for drawing, measuring, snapping, grid display, and visual inspection.
+Sections are shown in a separate **section window**, opened with `Open Section Window`. It holds the image, the grid and the drawing tools.
 
 ## 5. Workspace
 
-The `Set / Open Workspace` button defines the project working folder. On first use, the plugin creates the `shp`, `raster`, and `symbol` subfolders, and uses the workspace to manage configuration files and the geometry GeoPackage.
+`Set / Open Workspace` chooses the project folder. For a new workspace the plugin asks for the coordinate reference system and creates the `shp`, `raster` and `symbol` subfolders.
 
 The workspace mainly relies on these files:
 
@@ -57,163 +56,93 @@ Horizons, stratigraphic units and faults are defined only in the geological data
 Rules shared with TectoniQ-3D:
 
 - **Renaming** an object that has lines asks first; at Apply the names of its lines (and of its dips, in a TectoniQ-3D workspace) are rewritten. Renaming a horizon also renames it as bottom horizon of its units.
-- **Removing** an object that still has lines, dips or well intervals is refused; delete them or move them to another object first (in TectoniQ-3D: Objects tab, *Move to another database entry*).
+- **Removing** an object that still has lines, dips or well intervals is refused; delete them or move them to another object first (`Objects` tab, *Move to another database entry...*).
 - Every fault is its own GemPy fault group (`<fault>_series`); the master fault offsets its secondary faults, never the reverse; a new master fault starts with *model in GemPy* off. The GemPy settings themselves (groups, offsets, kernel range, mesh cut, finite faults) are edited in TectoniQ-3D and kept unchanged by TectoniQ-Lite.
 
 If the database cannot be written (workspace locked by another program, or unreadable), a red line says so and Apply is off.
 
-**Fault line width**: in the `Utilities` tab (`Fault lines`). Fault colours no longer depend on kinematics: the four kinematics colour buttons are gone.
+**Fault line width**: in the `Utilities` tab (`Fault lines`).
 
-## 7. Section definition
+## 7. Adding a section
 
-To add a section to the workspace:
+1. Select the layer of the section traces in the QGIS layer panel.
+2. Press `Select Trace on Canvas` and click the trace on the map.
+3. Choose the `ID Field`. The section is named *layer name - field value*.
+4. Press `Add Section to Workspace`.
 
-1. activate `Select Trace on Canvas`;
-2. make sure a linear vector layer is active in QGIS;
-3. click the correct trace on the map;
-4. choose the ID field to use as identifier;
-5. press `Add Section to Workspace`.
+The trace is copied into the workspace, so the section opens even if the original layer is no longer in the project.
 
-The plugin stores the trace geometry in WKT format inside the workspace configuration. This allows the section to be reopened even if the original layer is no longer active, although keeping the original trace in the project is still recommended.
+`- Remove Selected Section` deletes the section **and every line digitized on it**, after a confirmation.
 
 ## 8. Loading the section image
 
-In the `Calibration` tab, select the target section and use `Load Image` to associate the raster with that section. If the section has already been calibrated, the plugin warns that loading a new image will reset the previous calibration.
+In the `Calibration` tab choose the `Target Section` and press `Load Image`. If the section is already calibrated, the plugin warns that a new image deletes the calibration.
 
-Once the image is available, the plugin shows it in the Section Window and prepares the graphic scene for the next steps.
+The image is **linked, not copied**. Put it in the `raster` folder of the workspace before loading it: the workspace can then be moved or shared as one folder.
+
+A section needs a calibrated image before lines can be digitized on it.
 
 ## 9. Calibration
 
-Calibration defines the transformation between image coordinates and geological coordinates.
+Calibration converts image pixels into distance along the section and elevation.
 
-The available buttons are:
+1. Press `Start (A)` and click the point of the image where the trace starts.
+2. Press `End (B)` and click the point where it ends.
+3. Press `Ref Z1` and click a point of known elevation; do the same with `Ref Z2` at another elevation.
+4. Type the two elevations in `Z1` and `Z2`.
+5. Press `Approve Calibration & Scale Image`.
 
-- `Start (A)`: start point of the trace along the image X axis.
-- `End (B)`: end point of the trace along the image X axis.
-- `Ref Z1`: first elevation reference.
-- `Ref Z2`: second elevation reference.
+The image is scaled, a metric grid is drawn and the digitizing tools are enabled. Press `Save Workspace` to keep the calibration.
 
-The operator should:
+**Flip Section and Flip View.** `Invert X Direction (Flip Section)` reverses the distance along the section: use it when the image runs opposite to the trace. The stored lines are not rewritten. `Flip View`, in the section window, only mirrors the display.
 
-1. choose the two horizontal points in the image that represent the beginning and end of the section;
-2. choose two vertical references corresponding to known elevations;
-3. enter the numerical values of `Z1` and `Z2`;
-4. press `Approve Calibration & Scale Image`.
+## 10. Digitizing in a section
 
-Once the section is calibrated, the plugin:
+1. In the `Digitize` tab set `Digitize / Edit` to `In Section` and choose the `Active Section`.
+2. Choose `Draw New` and the type: `Fault (F)`, `Horizon (H)` or `Line (L)`.
+3. Choose the horizon or fault in the `Database Object` box.
+4. Press `Start Digitizing`. Left click adds a vertex; right click, or `Save Line`, finishes the line.
+5. Type a description, if wanted, and confirm.
 
-- computes the pixel-to-distance ratio along the trace;
-- computes the pixel-to-elevation ratio;
-- applies the correct vertical scaling to the view;
-- draws a metric grid on the section;
-- enables the digitizing tools;
-- saves the transformation parameters into the workspace.
+Secondary faults are indented under their master fault. *Kinematics (database)* shows the default kinematics of the fault: it is written on the new line and is changed only in Define Database. A **Line (L)** is a generic line, linked to no object. If the list you need is empty, define the objects first.
 
-## 10. Data flip and view flip
+**Section window controls**
 
-The plugin distinguishes between two concepts.
+- Mouse wheel: zoom. Middle button: pan.
+- `Snap`: attach the pointer to the vertices and segments of the digitized lines.
+- `Show Grid`: show or hide the grid.
+- `Measure`: click two points to read the distance and its horizontal and vertical components.
+- `Undo`, `Cancel Line` and `Save Line` act on the line being drawn. Use the buttons: the keys written on some of them are not active.
 
-- `Inverti Direzione X (Flip Section)`: mathematically reverses the distance direction along the section. The geometries in the GeoPackage are not rewritten; only the transformation logic is updated.
-- `Flip View`: mirrors only the visual display in the Section Window. It is meant for visual inspection and does not alter the data.
+While the pointer moves in the section, a red cross shows the same position on the QGIS map.
 
-This distinction is important because it avoids destructive modifications of the dataset.
+## 11. Editing lines
 
-## 11. Digitizing
+Choose `Select / Edit` in the `Digitize` tab.
 
-In the `Digitize` tab, select the active section and choose the operating mode.
+- **Select a line**: left click. `Ctrl`+click adds a line to the selection or removes it.
+- **Move a vertex**: drag its white square and release it where wanted.
+- **Add a vertex**: double click on the line.
+- **Delete a vertex**: right click on its square.
+- **Delete the line**: `Delete Selected Line`.
+- **Resample the line**: set `Step` (metres) and press `Resample Line`.
+- **Join two lines**: select them and press `Join Selected Lines` in the section window. They must belong to the same database object.
 
-- `Draw New`: creates new geometries.
-- `Select / Edit`: selects and edits existing geometries.
+Every change is saved at once, in the section and on the map.
 
-For drawing new lines, the available feature types are:
-
-- `Fault (F)`
-- `Horizon (H)`
-- `Line (L)`
-
-The object of the line is chosen from the database lists of the `Database Object` box: the **Horizon** list for a horizon, the **Fault** list for a fault (secondary faults are indented under their master). *Kinematics (database)* shows the default kinematics of the chosen fault; it is written on the new line and is changed only in Define Database. A **Line (L)** is a generic line: it is linked to no object and is not used by TectoniQ-3D for GemPy. If the list you need is empty, digitizing a line of that kind stops with a message: define the objects first.
-
-Lines drawn directly on the QGIS map layers `horizons_map` and `faults_map` with the QGIS editing tools also get the horizon or fault chosen in the Digitize tab.
-
-Using `Start Digitizing`, the plugin enters acquisition mode.
-
-## 12. Interactions in the Section Window
-
-The main interactions are the following.
-
-- Mouse wheel: zoom.
-- Middle mouse button: pan the view.
-- Left click in draw mode: add a vertex.
-- Right click in draw mode: close and save the current geometry.
-- Snapping enabled: snap to existing vertices or segments.
-- Grid: can be shown or hidden.
-- Ruler: measures total distance, horizontal component, and vertical component directly in geological units.
-
-While the mouse moves, the plugin also updates a marker in the QGIS map canvas, so the real-world position of the point under the cursor is visible once projected onto the 3D trace.
-
-## 13. Geometry attributes
-
-When a line is saved, the plugin opens a dialog to enter the `Description`. It shows the database object of the line (and, for a fault, its kinematics); there is no free name any more.
-
-It also automatically stores:
-
-- `Section`
-- `Type` (`H`, `F` or `L`)
-- `ObjectUID`: the identifier of the horizon or fault in the database (empty for a generic line)
-- `Name` and `Horizon`: the name of the object
-- `Kinematics`: the default kinematics of the fault
-
-Two lines can be joined only if they belong to the same database object.
-
-For a positive-down section (time or depth), the map copy of a line stores Z = datum - value, as TectoniQ-3D does (datum = `segy_datum` of the section, 0 when not set).
-
-Each geometry is stored in parallel:
-
-- in `Digitized_Section_2D`, with distance-elevation coordinates;
-- in `Digitized_Map_3D`, with real X, Y, Z coordinates.
-
-## 14. Editing existing geometries
-
-In `Select / Edit` mode, several operations are available.
-
-- Left click on a line: select it.
-- `Ctrl + click` on a second line: multi-selection for join operations.
-- Dragging the edit handles: move a vertex.
-- Double click on a segment: insert a new vertex.
-- Right click on an edit handle: delete the vertex.
-- `Delete Selected Line`: delete the selected line.
-- `Resample Line`: resample the line at a regular step.
-- `Join Selected Lines`: merge two lines into a single geometry.
-
-Each modification is projected and updated both in the 2D representation and in the corresponding 3D geometry.
-
-## 15. Resampling
-
-The `Resample Line` command inserts vertices at a regular interval expressed in meters along the 2D section geometry. After resampling, the plugin reconstructs the corresponding 3D geometry using the active section transformation.
-
-## 16. FaultStudio export
-
-In the `Utilities` tab, `Export for FaultStudio` writes a point shapefile in WGS84 (`EPSG:4326`) in the format read by the FaultStudio plugin.
-
-- The list shows **one entry per database object** (faults first, then horizons) with the number of its lines (from sections and from the map) and, for a fault, of its dips. Lines not linked to the database (generic lines) are listed one by one.
-- **Each selected entry becomes one FaultStudio fault**: an integer `faultId` (1, 2, 3...) and `nickname` = the object name. All its lines (section and map lines, through their map copies) and, for a fault, all the dips linked to it are exported under that id.
-- `pointId` runs 1..n inside each fault: the section lines (by section name), then the map lines, vertex by vertex, then the dips.
-- `depth` is the elevation in metres, **positive up** (the map Z: section lines from the calibration, map lines and dips from the DEM or the default Z). FaultStudio uses the same convention (a point down-dip gets a lower value).
-- Every point is a FaultStudio **poor point**: `dip`, `dipDir`, `extrudeUD`, `extrudeDD`, `extrudeSx`, `extrudeDx` = -999999. The strike, dip and dip direction of a dip are written in `notes` (with the dip's identifier and description).
-
-*Planned:* dips may later be exported as FaultStudio **rich points** (`dip`, `dipDir`, up-dip and down-dip extrusions); the export is prepared for it.
-
-## 16b. Digitizing on the map (DEM elevation) and dips
+## 12. Digitizing on the map and dips
 
 `Digitize / Edit: On Map` in the `Digitize` tab switches from the section window to the QGIS map.
 
-- **Map Elevation**: choose a raster layer of the project as **DEM** (`Refresh DEM List` after adding one) and a **Default Z** (m). Each vertex or dip takes its Z from the DEM; where the DEM has no value (outside, no-data) or no DEM is chosen, it takes the Default Z.
+- **Elevation** (`On Map` box): choose a raster layer of the project as **DEM** (`Refresh DEM List` after adding one) and a **Default Z** (m). Each vertex or dip takes its Z from the DEM; where the DEM has no value (outside, no-data) or no DEM is chosen, it takes the Default Z.
 - **Mode: Lines**: choose `Horizon (H)` or `Fault (F)` and the object in the database lists, then `Start Map Editing`. The QGIS add-feature tool is activated on `horizons_map` or `faults_map`; draw the line and finish it with a right click. The line gets the object (`ObjectUID`, name, kinematics of the fault), `DataSource = map`, no section, and every vertex the DEM height. `Stop Map Editing & Save` saves the edits. Generic lines are drawn in sections only.
 - **Mode: Dip**: choose `Stratigraphic Unit` or `Fault` and the object, then `Pick Dip On Map` and click on the map. A window asks strike (right-hand rule), dip, name and description (and Z when no DEM is chosen). The dip is saved in the `dip` layer exactly as TectoniQ-3D saves it (azimuth = strike + 90, gradient, `ObjectUID`; a unit dip also gets the unit's bottom horizon). The pick tool stays active for further dips until `Stop Map Pick`.
 
 Only QGIS functions are used (raster sampling of the QGIS layer, coordinate transformation between the map, the workspace and the DEM CRS).
 
-## 16c. Objects tab
+Lines drawn with the QGIS editing tools directly on `horizons_map` and `faults_map`, outside this mode, also get the horizon or fault chosen in the `Digitize` tab, but not the elevation of the DEM.
+
+## 13. Objects tab
 
 The `4. Objects` tab (as in TectoniQ-3D) lists everything digitized in the workspace by database object, in four lists:
 
@@ -227,27 +156,46 @@ The `4. Objects` tab (as in TectoniQ-3D) lists everything digitized in the works
 
 **Right click**: *Show / Hide in 2D*, *Zoom Map to Selection*, **Move to another database entry...** (the polylines, section and map copies together, get the `ObjectUID` and the name of the chosen horizon or fault; for horizon lines *Generic line* makes them type L, for fault lines *No object* unlinks them; dips move to a unit or a fault), and **Delete** (after a confirmation; the database entries are kept).
 
-## 17. What is saved and when
+## 14. FaultStudio export
 
-Workspace settings are saved to JSON using `Save Workspace`. The geological database is saved by Apply/OK in the Define Database window, in one transaction.
+In the `Utilities` tab, `Export for FaultStudio` writes a point shapefile in WGS84 (`EPSG:4326`) in the format read by the FaultStudio plugin.
 
-Geometries are saved to the GeoPackage through standard editing and commit operations. In practice, when a geometry is added or modified, the plugin updates the GeoPackage immediately.
+- The list shows **one entry per database object** (faults first, then horizons) with the number of its lines (from sections and from the map) and, for a fault, of its dips. Lines not linked to the database (generic lines) are listed one by one.
+- **Each selected entry becomes one FaultStudio fault**: an integer `faultId` (1, 2, 3...) and `nickname` = the object name. All its lines (section and map lines, through their map copies) and, for a fault, all the dips linked to it are exported under that id.
+- `pointId` runs 1..n inside each fault: the section lines (by section name), then the map lines, vertex by vertex, then the dips.
+- `depth` is the elevation in metres, **positive up** (the map Z: section lines from the calibration, map lines and dips from the DEM or the default Z). FaultStudio uses the same convention (a point down-dip gets a lower value).
+- Every point is a FaultStudio **poor point**: `dip`, `dipDir`, `extrudeUD`, `extrudeDD`, `extrudeSx`, `extrudeDx` = -999999. The strike, dip and dip direction of a dip are written in `notes` (with the dip's identifier and description).
 
-## 18. Usage recommendations
+*Planned:* dips may later be exported as FaultStudio **rich points** (`dip`, `dipDir`, up-dip and down-dip extrusions); the export is prepared for it.
 
-- Define section traces first, then associate the images.
-- Always calibrate with points that are well separated, both horizontally and vertically.
-- Keep snapping enabled during complex interpretive digitizing.
-- Use `Flip Section` only if the section orientation is reversed relative to the trace.
-- Use `Flip View` only for reading convenience.
-- Save the workspace after every update of the section list.
+## 15. What is stored
 
-## 19. Current operational limitations
+- The **database** is saved when you press Apply or OK in Define Database.
+- **Lines drawn in a section** and **dips** are saved as soon as you confirm or change them. **Lines drawn on the map** are saved by `Stop Map Editing & Save`.
+- **Section settings** (image, calibration, visibility) are saved by `Save Workspace`.
 
-- Trace selection requires the active QGIS layer to be a linear vector layer.
-- The plugin fully supports line digitizing; the stratigraphic unit table is currently useful as a configuration base, but does not yet represent a complete polygon workflow in the present code state.
-- Some buttons display shortcut hints in their labels, but the reliable workflow is the one based on the graphical controls and mouse interactions described above.
+Lines are stored in `geosection_data.gpkg`:
 
-## 20. Summary
+- `horizons_section` and `faults_section`: the lines in section coordinates (distance along the trace, elevation);
+- `horizons_map` and `faults_map`: the same lines, and those drawn on the map, with X, Y and Z;
+- `dip`: the dips. `sections`: the section traces.
 
-GeoDigitizer Lite is designed to turn a raster section into a georeferenced interpretation environment tied to a real map trace, while keeping together a 2D section view and a consistent 3D representation in geographic space. Its main strength is the combination of straightforward calibration, assisted digitizing, geometry editing, and immediate projection into map space.
+Main fields of a line:
+
+- `Type`: `H` horizon, `F` fault, `L` generic line. Generic lines are stored in the horizon layers.
+- `ObjectUID`: identifier of the horizon or fault in the database.
+- `Name`, `Horizon`: name of the object. `Kinematics`: kinematics of the fault.
+- `Section`: name of the section (empty for a line drawn on the map). `Desc`: description.
+- `FeatureUID`: identifier shared by the section and map copies of the line.
+
+On sections whose vertical axis is positive downwards (time or depth, prepared in TectoniQ-3D), the map copy stores Z = datum - value, as in TectoniQ-3D.
+
+## 16. Tips and limits
+
+- Place the calibration points far apart, both horizontally and vertically.
+- Turn `Snap` off for small adjustments close to other lines.
+- If a layer of the workspace has unsaved edits in QGIS, save or discard them before opening the workspace again.
+- SEG-Y files cannot be loaded. A SEG-Y section prepared in TectoniQ-3D is shown through its preview image.
+- Stratigraphic units are defined in the database but are not drawn as polygons.
+- Dips are digitized on the map only, and are not drawn in the section window.
+- 3D views, surfaces, wells and GemPy models need TectoniQ-3D.

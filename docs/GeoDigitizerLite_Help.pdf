@@ -1,256 +1,497 @@
 %PDF-1.4
-%âãÏÓ
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 37 0 R /F4 39 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Count 5 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 526.7447 709.3661 532.5827 726.3661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Length 3474 >>
-stream
-BT /F2 18.00 Tf 52.00 778.00 Td (GeoDigitizer Lite - User Manual) Tj ET
-BT /F2 14.00 Tf 52.00 738.00 Td (1. Plugin purpose) Tj ET
-BT /F1 10.50 Tf 52.00 716.00 Td (GeoDigitizer Lite is a QGIS plugin designed to digitize geological or geophysical) Tj ET
-BT /F1 10.50 Tf 52.00 702.00 Td (raster sections directly into 3D map space. The plugin links a section image to a) Tj ET
-BT /F1 10.50 Tf 52.00 688.00 Td (linear trace on the map, calibrates the relationship between pixels, distance along) Tj ET
-BT /F1 10.50 Tf 52.00 674.00 Td (section, and elevation, and stores digitized objects both in the 2D section view and) Tj ET
-BT /F1 10.50 Tf 52.00 660.00 Td (in the real 3D map.) Tj ET
-BT /F2 14.00 Tf 52.00 632.00 Td (2. Minimum operating requirements) Tj ET
-BT /F1 10.50 Tf 58.00 610.00 Td (- QGIS 3.x.) Tj ET
-BT /F1 10.50 Tf 58.00 594.00 Td (- An active linear vector layer in QGIS, used to select the section trace.) Tj ET
-BT /F1 10.50 Tf 58.00 578.00 Td (- A raster image of the section, for example PNG, JPG, or TIF.) Tj ET
-BT /F1 10.50 Tf 58.00 562.00 Td (- A workspace folder where the plugin can create configuration files and a working) Tj ET
-BT /F1 10.50 Tf 58.00 548.00 Td (  GeoPackage.) Tj ET
-BT /F2 14.00 Tf 52.00 524.00 Td (3. General workflow logic) Tj ET
-BT /F1 10.50 Tf 52.00 502.00 Td (The plugin workflow is organized in five main steps.) Tj ET
-BT /F1 10.50 Tf 58.00 482.00 Td (- Create or open the workspace.) Tj ET
-BT /F1 10.50 Tf 58.00 466.00 Td (- Define the section trace from a linear geometry already available on the map.) Tj ET
-BT /F1 10.50 Tf 58.00 450.00 Td (- Load the section image and perform geometric calibration.) Tj ET
-BT /F1 10.50 Tf 58.00 434.00 Td (- Digitize or edit interpreted objects.) Tj ET
-BT /F1 10.50 Tf 58.00 418.00 Td (- Export and reuse the data in QGIS or external software.) Tj ET
-BT /F2 14.00 Tf 52.00 394.00 Td (4. Plugin interface) Tj ET
-BT /F1 10.50 Tf 52.00 372.00 Td (The main panel is organized into five tabs.) Tj ET
-BT /F1 10.50 Tf 58.00 352.00 Td (- `1. Workspace`) Tj ET
-BT /F1 10.50 Tf 58.00 336.00 Td (- `2. Calibration`) Tj ET
-BT /F1 10.50 Tf 58.00 320.00 Td (- `3. Digitize`) Tj ET
-BT /F1 10.50 Tf 58.00 304.00 Td (- `4. Utilities`) Tj ET
-BT /F1 10.50 Tf 58.00 288.00 Td (- `5. About`) Tj ET
-BT /F1 10.50 Tf 52.00 272.00 Td (The plugin also uses a dedicated floating window, called the Section Window, which) Tj ET
-BT /F1 10.50 Tf 52.00 258.00 Td (displays the section image and hosts the interactive tools for drawing, measuring,) Tj ET
-BT /F1 10.50 Tf 52.00 244.00 Td (snapping, grid display, and visual inspection.) Tj ET
-BT /F2 14.00 Tf 52.00 216.00 Td (5. Workspace) Tj ET
-BT /F1 10.50 Tf 52.00 194.00 Td (The `Set / Open Workspace` button defines the project working folder. On first use,) Tj ET
-BT /F1 10.50 Tf 52.00 180.00 Td (the plugin creates the `shp`, `raster`, and `symbol` subfolders, and uses the) Tj ET
-BT /F1 10.50 Tf 52.00 166.00 Td (workspace to manage configuration files and the geometry GeoPackage.) Tj ET
-BT /F1 10.50 Tf 52.00 146.00 Td (The workspace mainly relies on these files:) Tj ET
-BT /F1 10.50 Tf 58.00 126.00 Td (- `workspace_config.json`: stores the stratigraphic scheme, symbology, sections,) Tj ET
-BT /F1 10.50 Tf 58.00 112.00 Td (  and calibration parameters.) Tj ET
-BT /F1 10.50 Tf 58.00 96.00 Td (- `geosection_data.gpkg`: stores the digitized lines in two representations, a 2D) Tj ET
-BT /F1 10.50 Tf 58.00 82.00 Td (  section view and a 3D map representation.) Tj ET
-endstream
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 62.69291 707.2661 173.0059 719.8661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 526.7447 686.3661 532.5827 703.3661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 7 0 obj
-<< /Length 3766 >>
-stream
-BT /F2 14.00 Tf 52.00 774.00 Td (6. Geological scheme definition) Tj ET
-BT /F1 10.50 Tf 52.00 752.00 Td (In the `Workspace` tab, it is possible to configure the logical elements that guide) Tj ET
-BT /F1 10.50 Tf 52.00 738.00 Td (digitizing.) Tj ET
-BT /F1 10.50 Tf 58.00 718.00 Td (- Horizons \(Lines\): horizon name, line color, line thickness.) Tj ET
-BT /F1 10.50 Tf 58.00 702.00 Td (- Stratigraphic Units \(Polygons\): unit name, bottom horizon, fill color.) Tj ET
-BT /F1 10.50 Tf 58.00 686.00 Td (- Fault Symbology: line width and colors for `normal`, `reverse`, `strike slip`,) Tj ET
-BT /F1 10.50 Tf 58.00 672.00 Td (  and `undefined` faults.) Tj ET
-BT /F1 10.50 Tf 52.00 656.00 Td (These settings are used both to organize the work and to apply a consistent visual) Tj ET
-BT /F1 10.50 Tf 52.00 642.00 Td (style to the digitized geometries.) Tj ET
-BT /F2 14.00 Tf 52.00 614.00 Td (7. Section definition) Tj ET
-BT /F1 10.50 Tf 52.00 592.00 Td (To add a section to the workspace:) Tj ET
-BT /F1 10.50 Tf 52.00 572.00 Td (1. activate `Select Trace on Canvas`; 2. make sure a linear vector layer is active in) Tj ET
-BT /F1 10.50 Tf 52.00 558.00 Td (QGIS; 3. click the correct trace on the map; 4. choose the ID field to use as) Tj ET
-BT /F1 10.50 Tf 52.00 544.00 Td (identifier; 5. press `Add Section to Workspace`.) Tj ET
-BT /F1 10.50 Tf 52.00 524.00 Td (The plugin stores the trace geometry in WKT format inside the workspace) Tj ET
-BT /F1 10.50 Tf 52.00 510.00 Td (configuration. This allows the section to be reopened even if the original layer is) Tj ET
-BT /F1 10.50 Tf 52.00 496.00 Td (no longer active, although keeping the original trace in the project is still) Tj ET
-BT /F1 10.50 Tf 52.00 482.00 Td (recommended.) Tj ET
-BT /F2 14.00 Tf 52.00 454.00 Td (8. Loading the section image) Tj ET
-BT /F1 10.50 Tf 52.00 432.00 Td (In the `Calibration` tab, select the target section and use `Load Image` to associate) Tj ET
-BT /F1 10.50 Tf 52.00 418.00 Td (the raster with that section. If the section has already been calibrated, the plugin) Tj ET
-BT /F1 10.50 Tf 52.00 404.00 Td (warns that loading a new image will reset the previous calibration.) Tj ET
-BT /F1 10.50 Tf 52.00 384.00 Td (Once the image is available, the plugin shows it in the Section Window and prepares) Tj ET
-BT /F1 10.50 Tf 52.00 370.00 Td (the graphic scene for the next steps.) Tj ET
-BT /F2 14.00 Tf 52.00 342.00 Td (9. Calibration) Tj ET
-BT /F1 10.50 Tf 52.00 320.00 Td (Calibration defines the transformation between image coordinates and geological) Tj ET
-BT /F1 10.50 Tf 52.00 306.00 Td (coordinates.) Tj ET
-BT /F1 10.50 Tf 52.00 286.00 Td (The available buttons are:) Tj ET
-BT /F1 10.50 Tf 58.00 266.00 Td (- `Start \(A\)`: start point of the trace along the image X axis.) Tj ET
-BT /F1 10.50 Tf 58.00 250.00 Td (- `End \(B\)`: end point of the trace along the image X axis.) Tj ET
-BT /F1 10.50 Tf 58.00 234.00 Td (- `Ref Z1`: first elevation reference.) Tj ET
-BT /F1 10.50 Tf 58.00 218.00 Td (- `Ref Z2`: second elevation reference.) Tj ET
-BT /F1 10.50 Tf 52.00 202.00 Td (The operator should:) Tj ET
-BT /F1 10.50 Tf 52.00 182.00 Td (1. choose the two horizontal points in the image that represent the beginning and end) Tj ET
-BT /F1 10.50 Tf 52.00 168.00 Td (of the section; 2. choose two vertical references corresponding to known elevations;) Tj ET
-BT /F1 10.50 Tf 52.00 154.00 Td (3. enter the numerical values of `Z1` and `Z2`; 4. press `Approve Calibration & Scale) Tj ET
-BT /F1 10.50 Tf 52.00 140.00 Td (Image`.) Tj ET
-BT /F1 10.50 Tf 52.00 120.00 Td (Once the section is calibrated, the plugin:) Tj ET
-BT /F1 10.50 Tf 58.00 100.00 Td (- computes the pixel-to-distance ratio along the trace;) Tj ET
-BT /F1 10.50 Tf 58.00 84.00 Td (- computes the pixel-to-elevation ratio;) Tj ET
-endstream
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 62.69291 684.2661 139.7209 696.8661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 526.7447 663.3661 532.5827 680.3661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 9 0 obj
-<< /Length 3523 >>
-stream
-BT /F1 10.50 Tf 58.00 782.00 Td (- applies the correct vertical scaling to the view;) Tj ET
-BT /F1 10.50 Tf 58.00 766.00 Td (- draws a metric grid on the section;) Tj ET
-BT /F1 10.50 Tf 58.00 750.00 Td (- enables the digitizing tools;) Tj ET
-BT /F1 10.50 Tf 58.00 734.00 Td (- saves the transformation parameters into the workspace.) Tj ET
-BT /F2 14.00 Tf 52.00 710.00 Td (10. Data flip and view flip) Tj ET
-BT /F1 10.50 Tf 52.00 688.00 Td (The plugin distinguishes between two concepts.) Tj ET
-BT /F1 10.50 Tf 58.00 668.00 Td (- `Inverti Direzione X \(Flip Section\)`: mathematically reverses the distance) Tj ET
-BT /F1 10.50 Tf 58.00 654.00 Td (  direction along the section. The geometries in the GeoPackage are not rewritten;) Tj ET
-BT /F1 10.50 Tf 58.00 640.00 Td (  only the transformation logic is updated.) Tj ET
-BT /F1 10.50 Tf 58.00 624.00 Td (- `Flip View`: mirrors only the visual display in the Section Window. It is meant) Tj ET
-BT /F1 10.50 Tf 58.00 610.00 Td (  for visual inspection and does not alter the data.) Tj ET
-BT /F1 10.50 Tf 52.00 594.00 Td (This distinction is important because it avoids destructive modifications of the) Tj ET
-BT /F1 10.50 Tf 52.00 580.00 Td (dataset.) Tj ET
-BT /F2 14.00 Tf 52.00 552.00 Td (11. Digitizing) Tj ET
-BT /F1 10.50 Tf 52.00 530.00 Td (In the `Digitize` tab, select the active section and choose the operating mode.) Tj ET
-BT /F1 10.50 Tf 58.00 510.00 Td (- `Draw New`: creates new geometries.) Tj ET
-BT /F1 10.50 Tf 58.00 494.00 Td (- `Select / Edit`: selects and edits existing geometries.) Tj ET
-BT /F1 10.50 Tf 52.00 478.00 Td (For drawing new lines, the available feature types are:) Tj ET
-BT /F1 10.50 Tf 58.00 458.00 Td (- `Fault \(F\)`) Tj ET
-BT /F1 10.50 Tf 58.00 442.00 Td (- `Horizon \(H\)`) Tj ET
-BT /F1 10.50 Tf 58.00 426.00 Td (- `Line \(L\)`) Tj ET
-BT /F1 10.50 Tf 52.00 410.00 Td (If a fault is being drawn, the kinematics can be specified. If a horizon is being) Tj ET
-BT /F1 10.50 Tf 52.00 396.00 Td (drawn, it can be associated with a stratigraphic name defined in the workspace.) Tj ET
-BT /F1 10.50 Tf 52.00 376.00 Td (Using `Start Digitizing`, the plugin enters acquisition mode.) Tj ET
-BT /F2 14.00 Tf 52.00 348.00 Td (12. Interactions in the Section Window) Tj ET
-BT /F1 10.50 Tf 52.00 326.00 Td (The main interactions are the following.) Tj ET
-BT /F1 10.50 Tf 58.00 306.00 Td (- Mouse wheel: zoom.) Tj ET
-BT /F1 10.50 Tf 58.00 290.00 Td (- Middle mouse button: pan the view.) Tj ET
-BT /F1 10.50 Tf 58.00 274.00 Td (- Left click in draw mode: add a vertex.) Tj ET
-BT /F1 10.50 Tf 58.00 258.00 Td (- Right click in draw mode: close and save the current geometry.) Tj ET
-BT /F1 10.50 Tf 58.00 242.00 Td (- Snapping enabled: snap to existing vertices or segments.) Tj ET
-BT /F1 10.50 Tf 58.00 226.00 Td (- Grid: can be shown or hidden.) Tj ET
-BT /F1 10.50 Tf 58.00 210.00 Td (- Ruler: measures total distance, horizontal component, and vertical component) Tj ET
-BT /F1 10.50 Tf 58.00 196.00 Td (  directly in geological units.) Tj ET
-BT /F1 10.50 Tf 52.00 180.00 Td (While the mouse moves, the plugin also updates a marker in the QGIS map canvas, so) Tj ET
-BT /F1 10.50 Tf 52.00 166.00 Td (the real-world position of the point under the cursor is visible once projected onto) Tj ET
-BT /F1 10.50 Tf 52.00 152.00 Td (the 3D trace.) Tj ET
-BT /F2 14.00 Tf 52.00 124.00 Td (13. Geometry attributes) Tj ET
-BT /F1 10.50 Tf 52.00 102.00 Td (When a line is saved, the plugin opens a dialog to enter:) Tj ET
-BT /F1 10.50 Tf 58.00 82.00 Td (- `Name`) Tj ET
-endstream
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 62.69291 661.2661 117.5344 673.8661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 526.7447 640.3661 532.5827 657.3661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 11 0 obj
-<< /Length 3395 >>
-stream
-BT /F1 10.50 Tf 58.00 782.00 Td (- `Description`) Tj ET
-BT /F1 10.50 Tf 52.00 766.00 Td (It also automatically stores:) Tj ET
-BT /F1 10.50 Tf 58.00 746.00 Td (- `Section`) Tj ET
-BT /F1 10.50 Tf 58.00 730.00 Td (- `Type`) Tj ET
-BT /F1 10.50 Tf 58.00 714.00 Td (- `Kinematics`) Tj ET
-BT /F1 10.50 Tf 58.00 698.00 Td (- `Horizon`) Tj ET
-BT /F1 10.50 Tf 52.00 682.00 Td (Each geometry is stored in parallel:) Tj ET
-BT /F1 10.50 Tf 58.00 662.00 Td (- in `Digitized_Section_2D`, with distance-elevation coordinates;) Tj ET
-BT /F1 10.50 Tf 58.00 646.00 Td (- in `Digitized_Map_3D`, with real X, Y, Z coordinates.) Tj ET
-BT /F2 14.00 Tf 52.00 622.00 Td (14. Editing existing geometries) Tj ET
-BT /F1 10.50 Tf 52.00 600.00 Td (In `Select / Edit` mode, several operations are available.) Tj ET
-BT /F1 10.50 Tf 58.00 580.00 Td (- Left click on a line: select it.) Tj ET
-BT /F1 10.50 Tf 58.00 564.00 Td (- `Ctrl + click` on a second line: multi-selection for join operations.) Tj ET
-BT /F1 10.50 Tf 58.00 548.00 Td (- Dragging the edit handles: move a vertex.) Tj ET
-BT /F1 10.50 Tf 58.00 532.00 Td (- Double click on a segment: insert a new vertex.) Tj ET
-BT /F1 10.50 Tf 58.00 516.00 Td (- Right click on an edit handle: delete the vertex.) Tj ET
-BT /F1 10.50 Tf 58.00 500.00 Td (- `Delete Selected Line`: delete the selected line.) Tj ET
-BT /F1 10.50 Tf 58.00 484.00 Td (- `Resample Line`: resample the line at a regular step.) Tj ET
-BT /F1 10.50 Tf 58.00 468.00 Td (- `Join Selected Lines`: merge two lines into a single geometry.) Tj ET
-BT /F1 10.50 Tf 52.00 452.00 Td (Each modification is projected and updated both in the 2D representation and in the) Tj ET
-BT /F1 10.50 Tf 52.00 438.00 Td (corresponding 3D geometry.) Tj ET
-BT /F2 14.00 Tf 52.00 410.00 Td (15. Resampling) Tj ET
-BT /F1 10.50 Tf 52.00 388.00 Td (The `Resample Line` command inserts vertices at a regular interval expressed in) Tj ET
-BT /F1 10.50 Tf 52.00 374.00 Td (meters along the 2D section geometry. After resampling, the plugin reconstructs the) Tj ET
-BT /F1 10.50 Tf 52.00 360.00 Td (corresponding 3D geometry using the active section transformation.) Tj ET
-BT /F2 14.00 Tf 52.00 332.00 Td (16. FaultStudio export) Tj ET
-BT /F1 10.50 Tf 52.00 310.00 Td (In the `Utilities` tab, the `Expot for FaultStudio` command exports selected objects) Tj ET
-BT /F1 10.50 Tf 52.00 296.00 Td (as vertex points in WGS84 coordinates. The plugin:) Tj ET
-BT /F1 10.50 Tf 58.00 276.00 Td (- lists the available digitized lines;) Tj ET
-BT /F1 10.50 Tf 58.00 260.00 Td (- allows multiple selection;) Tj ET
-BT /F1 10.50 Tf 58.00 244.00 Td (- converts vertices from the project CRS to `EPSG:4326`;) Tj ET
-BT /F1 10.50 Tf 58.00 228.00 Td (- writes a point shapefile compatible with the FaultStudio workflow.) Tj ET
-BT /F2 14.00 Tf 52.00 204.00 Td (17. What is saved and when) Tj ET
-BT /F1 10.50 Tf 52.00 182.00 Td (Workspace settings are saved to JSON using `Save Workspace`.) Tj ET
-BT /F1 10.50 Tf 52.00 162.00 Td (Geometries are saved to the GeoPackage through standard editing and commit) Tj ET
-BT /F1 10.50 Tf 52.00 148.00 Td (operations. In practice, when a geometry is added or modified, the plugin updates the) Tj ET
-BT /F1 10.50 Tf 52.00 134.00 Td (GeoPackage immediately.) Tj ET
-BT /F2 14.00 Tf 52.00 106.00 Td (18. Usage recommendations) Tj ET
-BT /F1 10.50 Tf 58.00 84.00 Td (- Define section traces first, then associate the images.) Tj ET
-endstream
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 62.69291 638.2661 115.2244 650.8661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 12 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 526.7447 617.3661 532.5827 634.3661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 13 0 obj
-<< /Length 2134 >>
-stream
-BT /F1 10.50 Tf 58.00 782.00 Td (- Always calibrate with points that are well separated, both horizontally and) Tj ET
-BT /F1 10.50 Tf 58.00 768.00 Td (  vertically.) Tj ET
-BT /F1 10.50 Tf 58.00 752.00 Td (- Keep snapping enabled during complex interpretive digitizing.) Tj ET
-BT /F1 10.50 Tf 58.00 736.00 Td (- Use `Flip Section` only if the section orientation is reversed relative to the) Tj ET
-BT /F1 10.50 Tf 58.00 722.00 Td (  trace.) Tj ET
-BT /F1 10.50 Tf 58.00 706.00 Td (- Use `Flip View` only for reading convenience.) Tj ET
-BT /F1 10.50 Tf 58.00 690.00 Td (- Save the workspace after every update of the stratigraphic scheme or section) Tj ET
-BT /F1 10.50 Tf 58.00 676.00 Td (  list.) Tj ET
-BT /F2 14.00 Tf 52.00 652.00 Td (19. Current operational limitations) Tj ET
-BT /F1 10.50 Tf 58.00 630.00 Td (- Trace selection requires the active QGIS layer to be a linear vector layer.) Tj ET
-BT /F1 10.50 Tf 58.00 614.00 Td (- The plugin fully supports line digitizing; the stratigraphic unit table is) Tj ET
-BT /F1 10.50 Tf 58.00 600.00 Td (  currently useful as a configuration base, but does not yet represent a complete) Tj ET
-BT /F1 10.50 Tf 58.00 586.00 Td (  polygon workflow in the present code state.) Tj ET
-BT /F1 10.50 Tf 58.00 570.00 Td (- Some buttons display shortcut hints in their labels, but the reliable workflow) Tj ET
-BT /F1 10.50 Tf 58.00 556.00 Td (  is the one based on the graphical controls and mouse interactions described) Tj ET
-BT /F1 10.50 Tf 58.00 542.00 Td (  above.) Tj ET
-BT /F2 14.00 Tf 52.00 518.00 Td (20. Summary) Tj ET
-BT /F1 10.50 Tf 52.00 496.00 Td (GeoDigitizer Lite is designed to turn a raster section into a georeferenced) Tj ET
-BT /F1 10.50 Tf 52.00 482.00 Td (interpretation environment tied to a real map trace, while keeping together a 2D) Tj ET
-BT /F1 10.50 Tf 52.00 468.00 Td (section view and a consistent 3D representation in geographic space. Its main) Tj ET
-BT /F1 10.50 Tf 52.00 454.00 Td (strength is the combination of straightforward calibration, assisted digitizing,) Tj ET
-BT /F1 10.50 Tf 52.00 440.00 Td (geometry editing, and immediate projection into map space.) Tj ET
-endstream
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 38 0 R /Fit ] /Rect [ 62.69291 615.2661 126.8794 627.8661 ] /Subtype /Link /Type /Annot
+>>
 endobj
 14 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 526.7447 594.3661 532.5827 611.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 62.69291 592.2661 258.2029 604.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 526.7447 571.3661 532.5827 588.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 62.69291 569.2661 151.9954 581.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 526.7447 548.3661 532.5827 565.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 40 0 R /Fit ] /Rect [ 62.69291 546.2661 196.9354 558.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 526.7447 525.3661 532.5827 542.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 62.69291 523.2661 124.5484 535.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 526.7447 502.3661 532.5827 519.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 62.69291 500.2661 178.8229 512.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 526.7447 479.3661 532.5827 496.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 41 0 R /Fit ] /Rect [ 62.69291 477.2661 136.8124 489.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 42 0 R /Fit ] /Rect [ 526.7447 456.3661 532.5827 473.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 42 0 R /Fit ] /Rect [ 62.69291 454.2661 220.8544 466.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 42 0 R /Fit ] /Rect [ 526.7447 433.3661 532.5827 450.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 42 0 R /Fit ] /Rect [ 62.69291 431.2661 133.3159 443.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 526.7447 410.3661 532.5827 427.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 62.69291 408.2661 165.4144 420.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 526.7447 387.3661 532.5827 404.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 62.69291 385.2661 147.3124 397.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 526.7447 364.3661 532.5827 381.3661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/Border [ 0 0 0 ] /Contents () /Dest [ 43 0 R /Fit ] /Rect [ 62.69291 362.2661 147.3019 374.8661 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
+  14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 
+  24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 
+  34 0 R 35 0 R ] /Contents 65 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+37 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+38 0 obj
+<<
+/Contents 66 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+39 0 obj
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+40 0 obj
+<<
+/Contents 67 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+41 0 obj
+<<
+/Contents 68 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+42 0 obj
+<<
+/Contents 69 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+43 0 obj
+<<
+/Contents 70 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+44 0 obj
+<<
+/Contents 71 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 64 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+45 0 obj
+<<
+/Outlines 47 0 R /PageMode /UseNone /Pages 64 0 R /Type /Catalog
+>>
+endobj
+46 0 obj
+<<
+/Author (SismoLab-3D \(F. Maesano\)) /CreationDate (D:20261215154016+01'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261215154016+01'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (TectoniQ-Lite - User Manual) /Trapped /False
+>>
+endobj
+47 0 obj
+<<
+/Count 16 /First 48 0 R /Last 63 0 R /Type /Outlines
+>>
+endobj
+48 0 obj
+<<
+/Dest [ 38 0 R /Fit ] /Next 49 0 R /Parent 47 0 R /Title (1. What the plugin does)
+>>
+endobj
+49 0 obj
+<<
+/Dest [ 38 0 R /Fit ] /Next 50 0 R /Parent 47 0 R /Prev 48 0 R /Title (2. Requirements)
+>>
+endobj
+50 0 obj
+<<
+/Dest [ 38 0 R /Fit ] /Next 51 0 R /Parent 47 0 R /Prev 49 0 R /Title (3. Workflow)
+>>
+endobj
+51 0 obj
+<<
+/Dest [ 38 0 R /Fit ] /Next 52 0 R /Parent 47 0 R /Prev 50 0 R /Title (4. Interface)
+>>
+endobj
+52 0 obj
+<<
+/Dest [ 38 0 R /Fit ] /Next 53 0 R /Parent 47 0 R /Prev 51 0 R /Title (5. Workspace)
+>>
+endobj
+53 0 obj
+<<
+/Dest [ 40 0 R /Fit ] /Next 54 0 R /Parent 47 0 R /Prev 52 0 R /Title (6. Geological database \(Define Database\))
+>>
+endobj
+54 0 obj
+<<
+/Dest [ 40 0 R /Fit ] /Next 55 0 R /Parent 47 0 R /Prev 53 0 R /Title (7. Adding a section)
+>>
+endobj
+55 0 obj
+<<
+/Dest [ 40 0 R /Fit ] /Next 56 0 R /Parent 47 0 R /Prev 54 0 R /Title (8. Loading the section image)
+>>
+endobj
+56 0 obj
+<<
+/Dest [ 41 0 R /Fit ] /Next 57 0 R /Parent 47 0 R /Prev 55 0 R /Title (9. Calibration)
+>>
+endobj
+57 0 obj
+<<
+/Dest [ 41 0 R /Fit ] /Next 58 0 R /Parent 47 0 R /Prev 56 0 R /Title (10. Digitizing in a section)
+>>
+endobj
+58 0 obj
+<<
+/Dest [ 41 0 R /Fit ] /Next 59 0 R /Parent 47 0 R /Prev 57 0 R /Title (11. Editing lines)
+>>
+endobj
+59 0 obj
+<<
+/Dest [ 42 0 R /Fit ] /Next 60 0 R /Parent 47 0 R /Prev 58 0 R /Title (12. Digitizing on the map and dips)
+>>
+endobj
+60 0 obj
+<<
+/Dest [ 42 0 R /Fit ] /Next 61 0 R /Parent 47 0 R /Prev 59 0 R /Title (13. Objects tab)
+>>
+endobj
+61 0 obj
+<<
+/Dest [ 43 0 R /Fit ] /Next 62 0 R /Parent 47 0 R /Prev 60 0 R /Title (14. FaultStudio export)
+>>
+endobj
+62 0 obj
+<<
+/Dest [ 43 0 R /Fit ] /Next 63 0 R /Parent 47 0 R /Prev 61 0 R /Title (15. What is stored)
+>>
+endobj
+63 0 obj
+<<
+/Dest [ 43 0 R /Fit ] /Parent 47 0 R /Prev 62 0 R /Title (16. Tips and limits)
+>>
+endobj
+64 0 obj
+<<
+/Count 7 /Kids [ 36 0 R 38 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R ] /Type /Pages
+>>
+endobj
+65 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 906
+>>
+stream
+Gb"/g;,>q#'SYH?(&&:eEUgFWgNhQY9Ttj@DV=a#MeUsUQ6mnL[;!C):0O;A,p3AJG+0+%D4LABIm1,46bpQ.mH8]un0W^];Zbs?9RnB\8C$-=ft6*F[@!g77^Y:<68<=&TVP[E'98MM`]uP$DP1"uO[9fSQp;4G+bF5/qhZ9D7IE[$B>/P.#[]&__?ZP`Cj#g#'dTuO!pdN*M'Sn2f*e]d3sm`]/lm@";MX7$.13s#c,a?0PQEa`FjS<u^[LK"TUO/e:-%g0"?4SMT.#!WJ.Q/?KWqo\ca%Ro2G=*T:-`%WX",]-jM4TdGX<S!D[UEp5Xb/D-#9@QmEFJ0'@JH#=VFLT:hqhZ0Y13?HuD&K)Wdh!liY+_m!Q.9fSsXoNQu\6GFAisgSM$G^2u'T(/phm>.CU"ET9^q:d"#ndK[)n>&?3skCU\c5.U!50AXk6F[%Fs40TDBkOC1@)NIJoT,$J^8QPcQ_o6cr+'0;57!P?UY+4.LlfAk\0!?+%UNVUJ&6R?.>LiX+=@.+;ECMA;bHLDE_"\Y]4',t3e;nGNWNGQAXW3l"+1mBU*?;9.S0.CO+kE>#/*)iL%4_l2W"E@6WR%JMTaEe."HkrJA99a[8;9h/(H9dKZS;_uKl,d*+^p'0r6.o_T/KU<moZ%>!-g68>FYGHdQZqF8R5,GYT%SgSXp`0-_,`t5P;Gae[R+tc_ipSe.(]TQTk_+$`X(M%GV#m/?J?S#rM(IF]&PMM66>K1kZ+KB;Dam2(R5$cGAWlUjh/.89YaDmb):c^(ARS?<i13YC_iMqH1jW4=:mf,Ipfdg:41,LdE4K[>V-c>VAu^JGV>[b.9N,Fb@6P(brHTXr>5/>.n#,'i]<Q]!V3-nir*``:kN.;=.PPq3g.46=JA]YkK*bB_nt~>endstream
+endobj
+66 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2325
+>>
+stream
+GauHM=`53M&:Vs/W(.KZ0lq=0bo=]hGF`jdU?o$671I^2a29auDG8-Thl<9;!IFm6'oB_"G9(&HAJ[E&caBC/"i)3)35'FMojBT[2fJg8h8$YMWunOn2Zn@\FF*1ma7"0IK)hFW*VMMrr4h.R%L/S<FMU\NGC*)'kRChe?,mtq/rURm)Y&ZHZ1rQa,7K>@pnG<NpFKXUkV\=5_rqOa-r]X<a7Y(6Ko/qmq[pfk%emW#A\Zi<#/-UdlJZNV1[Ld1i/kHsPh/QW=68g75f?GO4iG,[0d(mKXoi%ob^c+&=@T?ZL`r!f=%([m7&O6%U17Q^=S<B!Ljg^;ht!kc,W%4MG]isFj$/e9689-Cr"AN.Am@fG-719qM3;&7BY5s.X<"f/&;g0g>Ns+YbrEcn;G0f9OW[?#9?S_A_%X(:^0o,B+Ajjobj^:=iXrL5a5!aVO'sJdnjp5e*,Sf:QWYS2,W_Fb?uZH7iXb`lRssMt[#k\Eo*;EV+C`7=;K9TA&t4GUM[;Vck@J\"5Y4@G$St;`;#,Upn?79;+&&J0Tnl9X#B#W*Td(Q``DWIG-sNJnlB7j_l'4S)dADMIj[$Y%4c!SR;^E69k/Ft,cI;d>laosh"8U^^Im>fm1]et5'PpM#B\e5.,fKtR8j8&mlSF>C8<d&(Q;b,%MSkruZ81\n@PgprnW;Nm_cj'e]gR4BGMtPFa3VUX<o_sErJS*aJ%CL]5\"Lp!$/%pM8Usr:2I`SiYH*9/se[iF=gWJ8Alj2"n&^NZ0/nMraUZ5?1?K'#iD6:Q'dmtp_ekB802cl$js*u\)4[eOn^ObUKlOf&i3aeqJb%Q\"tK<OM?Z4P\ZfiQb7NoNWgB:"E60nFSE?QPa,eO,2/P7;>`[SU`a+cFNZe.ncV>u7lO6E$d=MZ&/QdZZcP<GqQBMMn#JAEq;DZWZdJGW,85/Lnc(p&R*$gFgo4`om!2hoOgc:B[(Nk@_O!](8Q(75Z4Q%=XT1p!<:W,>ThS*1bM&dth*`nLGda^5@rm0^:*[;e_"ch)FI`ic*@UcE+5hcKR%d]E.1!T*6@k[1H3#=$7(5_6G:cJbo[8L<?*Xo8p,7>a&T!^PrM8A`?fg5(W:c0Nq1;CZ'7kTeQV.1mI]*^V(u$(#4f<*2iRcSe6>"l;koFH5A1l:4NoM+=ah`8<G7KJ06Di=Z(m_M3:)Xss,#k"fGD/pNXU`Vl_6K<?_(8H#E%BV1XIZi*f^@=-N4m'^oDi2Wg:i%95U<p2qg=\@X$&8)?0WVMp_Sp2%0fL<)1eP;n2^e`coX;=c2$G7NN,LI]J[F_;U&;pFHR*3/(&M,!s`_a<*JqAb'3acQ1#fqr4ARoW=7=s9?M1FbpjF5Y%uX?01J?CC;*'i2EAo06]:e!?&V59=gef=j&:mA^B]kXpRePhUY2eaE1COjlHp72#CHA()nkr44/,l5`B:FNPnlRb.ft`9^JR/KgP6kH4LO41"DI2hIWqq8IEWYQj*G^?kJ6mqY0?V(#2PX'koFMicWSdjk#JsPaW"r^Z",c%VrDrh37[Y&a.YV[DIIQYD,SM1*PuR6dWT2^rO#pjjHHo%6HQ`";^0HKi_Zm;D/5)p;3QROlTa8:X1Rb`O)kg)jKED6V-oQ?ADe.QG'eiA-?CVY\kbr1q/f;Mi"FKGK:&i8%;KVI`q6siAsjY.@b67#I``D'23ctU"MI?@^[6F_ITok(oAu1`Tbp[*]AfPSD6k)&W-2(B`ef#$XR>m[0+E-o%*RZO(3i-W,/kdh2g(M8V]t-sltJ30rn^MkpR2VBeLHm?h!7)5nD>QJSr/s-?.X/W)5K@3EZ<b.>M)N097^!XJfC^q=TmHE5?UU[7;1ho3Egq&NJ=hR`h;LT2s&2:`Ues?5&Ar'h]Du.\+*CT1$)&UBZ,LpKR@LrD8=i_m^5bap\4`$NQI^01J0?B*p:29]3WZ&)Qc6Z?uLBtgDMn-a:lr`j"a'u)pLmuCjA6le/lRE2<hBE$XHDI_Bkf3Z!jW>(jHjBDb?C#'/;m77u8/6lFgZE\=MbTqsS?]Ws.HfCIe0G(>muu:*K^t&N"%(&V]UHBEM`RLXoMBNW`OFJU3;;hn(p\&NV^Z3EcGbA?q5;fBP=:fL6aN,<nT'8n+F/==/ssYd/j.YNNma2?OLP%109rah@b1VB%3LNf0\kYWrFQ6P@W(]4#04XK1[36_cWMiihGn$8!Bb_.\1T!n'1`P!<kA=F55c>,(<[?Hj+lG&^Q!a_Pr^:r]%5V2`_$Q)+h]L&Fkk[ifd-b;KBY^D:9JI1%WQ-eL1.>u)*#FQfo&[5P?/Lra'MQNB/a\HNb]qB)>j:Ts~>endstream
+endobj
+67 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2755
+>>
+stream
+GauHMgN)%.&q/)-oV9&D1Sc;^&oVX;9H;Bi2OR.Vb3Y%d>S%35N(AO.5ZT^K^YJm7QYaX1Cq10M,hV>8kroO\i8\0PrXVqX?fpkS2Lo08o+_BQDZo\+n8A6j5Hik5.G^A:@s?`JNr@(A"PtPoNVt;T:Ah0W']b](#b:OfYrA6`AcW;B0:2qEbZ!`MH)O.IJ%C"LCCZ^#=`F`i=LM_]"jF`sr,8r.?-7-I"iJ``+_=b[q[(e((68]<bK4/W9ul8oc*LFRV9,JeM$T'"YA]1M,MRV;-eH`"$b97t$i*.<Z;nR2ElfCIVV.+]ra>HerS;q\<GoSM_gZi;PfV'Mj%c3lp\LOA*&^.'Iu-i"b9GSMZ,U^F6R_Mm7hB<:Qt=6+I:.bc]bT9J)I`lDjLA\&.j9I.Ed7Y3.q:#`S\dJ3K9;>8)-='+m:3g1VpD<g-P[4hE(B\gV]QFdD*b7(Mi5<5:P*7mr7n#k<"]p!'bebD(erf+$$!]GrGJcf^:S(e-c'=XBApkp^?4J_oKsgG&k.rZmY=olDBP)J[\u^=F;uc4mPH9;ikg=./ktB6`9Y_77]@q!!/i%DNFF3[Kf$MB)mR`5k))<r.83$#lS?JVbQn$TVn_N*-!hesO/Ci[<_l$-TD8a.n-C`^KZq72DF+Q6PEPP1mD'tqJoOCsg)GAU/bI1H%Tu[V$+fGWY:)dtm`OPK%)&fq;pZ?klHgr<Xg%=kQc+;KRTtMpau=<Bj>/jK"P'AmA5nK&"9d25,.g$J"GW=^Q+/W$/^1`s]tb^!r?9DZ[91tL;4-33jJDWTaDOHCho/WeB2Fi7'M:s)92d/Jf>Z3k@TCV7T'(5^P]ML=D9\hXa4\&.a!Wq[QWYU-*o(INT6?,<>Nn).$,+1:-=]cAmP5e1*>O%KoAg1!AS9ujs(\b&g@LVA+\t/I+t7PJK@0(VN$"Y4XC77BKllT:mq[cf#UU30^KLFg'1__S*1Y6o[e=W5;=(nmd^OpH+%LWuh9LbI^^96@mafNF3!h`X=XkJb?hQL0G0(3EX;=j-X6KCY*%\s6&r:.:kXORG>7inF[HJXL%^R,O#ZgW;71lAm^m^i14VF*8)khK\.u@?nh6Rd-haH%o'`h3dRDIOMpBuR/jdC9\Z*"@T:m9S&k?M_r/l9"k4,mWA=e8PN2&3Mk,.?V::lb2ZYpnobU,C_8Zc,ReqG[Kb5i3=l8B30oN-LB](hj.;XK]I0'?\/P,c&F5`mjeJ:u7WbhT\e=f.;iFi@CHK@b\FS.*^3cE$V@@/a:tQoa30rMPE6W<_sYX/UB&m62H]lC@WCLIP>6"jQK_hr<2l67RrV^QUT]lKAm1m(GsJg9>UY%2;eSkEjsX2Wu(9.A6Yn^2N2rW4+u7k9lMSjFi7F0)/G5a7%@G@R.7jAY:e@bN5\4'@cC\\SLgLq87tCsg5N:+0A0*bnZTMn%iOFZiM[4fdQCX.;jTui+[$'QJR:cM!K<dAX[JdI;t#cQ_MN(Q!K'Q:JTBZdhRn,_k7N1?^R&i%dfi=Ba+Iff/]ZH^VLc%mNYY<*'s(lD1pUp,L5smd+ZNH[nR;p#9Q6>m36+pRjeE`4C(@77+QX,S8BG/KGu,oGOY6J599d4<G#'[IW*ZNgfNl\&9NO8"rhIq1L'[UuU0sU@.LK95cA7'=6C:`WkSp-,pY5:mjuQ3,8+[3e8BFpi(1(LC6^U]Zi[M"*g15\H;*'IEpV],Vp+k#Y2;<6]"*3@LB@Qiep(:,W/ic.>AU-7%SBjObE,lR9hlA,J8"Y"5Gro&<@5B]]1!3+nbI\g:LBUZY/kucq'ULQC\8lS/D4oDBQT16\RZnaSZe5I9'/HT/k$^j='YfBK6$9JtAeN(qn8Q1gh:?ICM2%K,@$FUB6QZd(NB^5iVgBMo>\5BiZ>>L8)aTBmBW(`pC)J#r=XtK_BeH\ZUL#%@P&-7LeIWa=8=V^:BUgZFP=VJ,feVI$]<1[KX2],gKIk"\LF!EJY!4P=P9`[e\@!e%8B@VmWgj^"6LlQcMqBd>A<RKT,25p/4&i@__H:_LD6-DZc7j6WEnGkRZ8*]02E,b-SX\lu1^2&9NkF2\2T'YB*S!&<J8g6oq!YhcZ:mCU3JqX66'0WXQ(Ch1M/)[)0abRf'HKi[@eOZ:hU!4%BY'"=j>(Q%T(oPmQN[J4\cY]<+a$6nVbb(ah7Iei6QDE;]rXUc@HQ+j$dBZ9-Rp`3<c*8roR<#a?a\A,ffgbsM2T)Zfd#hF*'koFE(704=L$T2fDHRn0Ka?Pr2^9\s/QOaD?LHfa5D,b"1L!\U+Yi*f.mBm"gOl%;t"QeQilDBXMZFlO?DkjPKPn2l;Z;Zel/=cOt;E()?;?;"IqUSq_fsWg%/.ZM=rYWPECmu>OMR7^<m03)M#9:MV-W;U)*%8F4YEO&dN611JZ6t4/-i,0,k2**27=`eC7mcT@GbZmnPLOcFn1(bgH0m1>4]m1k\gcXD8?'k"S/7)BqL@Fo7Rd;+;VV*JW7)3"EVpaH4'3jp:u,CIeAJlQB+:h@!q!8DUR2ASZaL-N8k>*ksQpFOU6WBJ4hXP'C,V5LSu>iQ8A\B6)8iam`/@nmb38lf#!'[o&7TRb\9kPpO@r.NTNiI<f@1RcVX$ZQ&U3RaZAU*M#(eCueDp=aEQY-UZqWd0gpgaL0dCWfs^]2-HO]#p$%X?MM%Z1ohZF:\*^H&?J84<UIKZPtSh(P3A`:\QHU\+MM$8oT\cS6r42_&b/V?8qDVj5^:sFg<P=Prrr5o+&;~>endstream
+endobj
+68 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2366
+>>
+stream
+Gau`UgN)%,&:Ml+lr-Dg*JQN/gaC.Qe?.Ob[<e7$?Q]uE&<d5)5Z+&TmfEV\MPO4?8Xdb[@gOEbk?orUf,hHscSIe\']?q3T"k!7o3nm*06BN_>f3V]PCK1VQ'ksG3tqM)'273G/-I?mjqDrns%hJ@C^+@N?h!FMj,#R[qf<8LcgbV=#E'9c$Q:IcZ+&&^RA00ZI[=$L%EZ%(Gm]IRYkV6@:u<Q)*A7\r#J5YsBA]GOjhhbh*]]e&c>59+&0<I9B)0e7(IGg#_<i#J27h0=82QJ!$o1Fb#m;H8Yb`J"`kYKXVQcjH/gqtrUCpWaquU?9Ar;#TBCJWmS-&l*9ap>73ptcl1;V@s:6AGhpjC"nhjB<kc]$7m#;3-DBR,ZFI;^5k[::?=fm>35['\o\"&88PVE!!I(!.X,,iRDpe;!C*-!:X5U$p5II<]eu[an+\=sj+"`"EN<]OLV&ImP.;[D3)8r*g7BACWTg#/:Kp-(%Du^CFYS=%B`W#R,FIMn>m1V0m8nYXJkVmLA0G,8\-sk!Qu4DF;fmoOfHUdNeEsEmMV/b,XKT9P36K6MrK'a=@CA2gWl8Ne.;/J7e=]JPW-FJHoNbpht6XIsWP>PKF's1VV$^^],?a?:4rgd4:U<FDgNU2cmLRa#?FW&G9OQljdP\r)=FJ&%Qi^*O!]=.AMb!#d)@L>5ULGMBEa,`V>?Ne4#r:rgq\^3ICq<=F_f)l2:(.E*^3tY&!;nHKsYd)2q.Kg7\3Lh)hH*YR&g3`Hi[CA61%$IEAoC17eG*a3$Y$n7b@Xpp("X\Wn<65In:j3G-<t$Rf?@*SjY_Ro?&=Wuf5j4?eoi>mU?h"b)A]f*TXZ[T:>j(On-MF'=;V?sT0]$%Kca-L:q\#Q&Z):-nCjM#sHFZ<9rs7+eek%U3Yq.d#?a<cGtmj,<(\QWe;V?I^)%oVG06;C8hU7UH]R(Hd$lQr5b^RRm.>S+`F^&FXJ9QhqfH@_Ook=d2$6b(S\^O"!lG6_@$C_p>3E4P.DRfK1El*`AH\_[q%i[A:lDEN+r`YXgf!Ke*h%3qbZuLK?3/*<F`7h9ng*leI598\7[.^m?aBO1bD#`"gR0?VBoo(''gd@\SLIgJP3$I0qL\Gq4-\2UT\;FZ\C)Ra:uK"oE!(`"*m1JW&[^f,2<un9+We7oDJjWjY,p@pN-L['Ag,kK8n+]%s!OT+cV8QfU=$ZPH8.ro'"'O-PJRYDl<L)HFLdh(;m\Pq(<rCt_lpC?UHA6*U%%/tI,EN%)0gCYGr$@Mt@K>C(C&GU/-^:mkXhWihYpA@'sQ<]1ZoP<_fQ,Zq2_&([Qllq""4@*ojMB.G=Wa$C'p8!VPsChV]V-:"0A6p)0T>SL>BM,]rI>Ppp'Ssb+n84BYumgF&9?HZ,h%k5Yk87It,f'th"KA>se/[3`@<Cs'&#MYH2olI5R:qYJEYNH^J/YbCKpP(M0N]&.eS+-^6E=BmSFJW'^&9Qj)1qAiG-ZYC,OR*E\du8#ZWK0-i5O\+^/4CE]D?ARDX-IfsWSi>Gc"ojf6IT1&S8"qu/H&-0L.!C)ZHj@7R/25$+o[&ING]7@Ncls";!.I2EdYfpr\Hh-]]jN/Ll?5]QA;CJBlX\*3DU[*@<%6S`H&#DQB+&jUS!0HVuiughI1CA5W1dUi[5srds]NH%9=b.<+?(P7"r)"l&S8:bbEue\kY!,p'tG(l&=Qf"5"PB4U)#.!/<Gb;709ef[d$L_rAPdFlV!W`8D6]:_5RMaK9.+QLf,:K`/Zr2lWuT:_G_@*1_.idHU^#'(]+C\+h-+C!JM_ZTZ\4e"[#+U?rs&s0,pLiVsos_LH=598tgn/Ab]ANh[=.8>OD8D,U(jlJBO&j,T_8S!>2Ejgk2+:ESj>^Zm.k8o:f.qf\&<.GopFEA2@5r9&e\oH9Z&rgq81pXp$NNuW8N)@;F-WN(&PLh9gqSW>?9Dr4gU@SP,Ef^/p9YJKiNdp)&U0M/.^na=eu7!Mm?FE]+A1dSj9ols!&oSH>K#D:mkR<6a`e"4T^Pf0f]:,L(!(q55:QV&OJ(VVuXcmFWd6'::L<cfR<>/0DK/\JpklG9:Okj`*7"11Y9Pd!'&FgocY+Sj>aa10DP!`>-Z":;go1ijb'KBL@/;-q32.?Jqh`+2bNBIth0_(p6X4;c77,[R%QZW\GPr,#<bHg?=)RsZME-0]8/c,<OC?UQ^4p9"JK"6k2NJ;4(KdbcJ(SNJod[:9>`X(Y/P@[!T8ku?M&28PZ(s0]ri2is`TlmP5n.YF>'%XOR.)8fp-K!6?-Y!"33Wk-hjb@L63HQ8fsCi\GcXdpB1_)>t=hYdH=(0ej+eT:AG1KU&/;RJa1Q2PjYIl>r5-iX6j-Wo:~>endstream
+endobj
+69 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2809
+>>
+stream
+Gau0E>B:]E&q801kbh_!#>\q3F"qeYG%9\\<QW?0-8.!O;??tL$mTp@9ZXEpDVZ/V@'cgqPq'f_,H5V=f3c]=V"cT!5Gr:IIuWCZgC1A'N964EOq*F7_#<KIIpT[(qXh`Ll+6%L]:8Nj*Cr6ETUYZFs'C$#mmFXY"e"-DVOMZ4X[*0Y/BR`k#,=%47XV4I+[07_&=UKoHr[h4O0%!>r!GpN@It'kTXme.P@X&UmqA&Wb.F:n9`K.Bjc8^#d\PdfB'::bSXQaCX\5?T>8b1SlSj+@\:<N"*i;S2/3!n=MEUJI0Fb=Tng9.ooTFhn2hW`4'f5d)4Bf'cEb&4a@@aE,8NKBsKTK"MHPjhirHuW7Q8'"Hm2K!1<W[JS+gh"nMFGJoA(F=ie-5QQZALg8Tf+C(hmQrY-i6G$_]?t[2;HN2^4f>dk&Fm+49W(N"6Q2eD8PT%Fj28+G!\uk>f"(;l_AFf6nsled*b&Tr5\\i$cCig[HlXb6b@J=#;,NAi93/doumHWFbt[S.t*(SDZ+#*IEnH%fc>>uDOeZ*9^jD"a8"p8X&2L.JO.DB7_IeuO$Da]6t'$:mhd*Rap6U(d^Zphq!ug>pq5[&$2?9'&5#GCfUU5tZPaOHO*!`)I!fMjN5`j.3SW[7*bu6mO092+B@A.Lc8>P%ZD:+3]WX$J67[:CU`E/J_J[IgmQ\Q$h(0g6Z$a`I1#n#DC*dJJcU(saQtC"NDN$6s)FQ;L;"4VGX5-?Z5B#^2"dGnI$E0HnC'!"Qk6pLKSFKfW9#9%l-ppk%AFl?C`D8nE\FFHa'u_8)Eq936'7k/`D9^h"?&Fi9Qi_>"VXR=tSt';qW$XYX:3V-5XONr<.7M/e^4%PE,V\dS`WEcDF/HF2D(0Nu)ai7&KX`2YP;ANU;tY!5".\"@PNpkgLG173cM3]8W6+F7p08:5Z%6J=S?sOEMT&K21`+W+[G<B:E36.6MXbPTIslfjH8nqV>@ZKlE18_J`Dh+f)hZ149lE[Y4>?pKEa):!r!kRo&ILX32GFstBke,t!D8l08`JOI%AaP>b2@4-J3>Rn0f?tt?lHC$`s!rD5Bt";0f>*0'Oj*P^'3&J1CAO]o)/`j]4ps;.b%b%fR/$[Y778_M\*N7;39*)n3ND.`^S!-98p^=6H"P'#)+_gY9%EX`^1sBcF%$5_c/.r2MCTqalS9//FZHm<gd-bhU/0%ENEPHl.8S^T\S\Np.Z`G>H_(8E&B5d`\cgtK:Y1<=Vh=s%FnnOQ`-N!6[Tu?<P:S``;t0gO8hICaS43PJsL61fkMe&U*W%CHAc20h>?a^%+5,#aucK6AR^1(RL*;.CbNcn&34-V8Ms8I>fd*Al1*XGp2$k9IlViG5&VhQL=VT$HcKq.Eiauj[`%:hEHXmdiJq+&BCSQmO8/?Y9Q^Qq(SrhmbSk?r#uPK[HG1sNOpU#MKo*a*Z0F`^od2VLFFK<c-@&=Q8m.mK5Y;:"8YON2[?4!6iHiPT.>CYW=IuDT@406`g9<":R%OM-oAp"jH\'64gDPud*VJpJ,5@YalhJYFJD^u_lps.U2akb^=oOJ1MVPbP;)Q23*4,e;ZUS[:A_lj`BIn7<'%9s>@fc?4@_<#2X[Y_5ICWFd5.?o69+oThrVqVDFoiGMMX5]cnFg8ZX4\T6Z0I"kCI]1O+%9&0:_QGuUQfR.`lql=bZr'gr>c5mZ9K`g:])D5G@QY]hsP]8Ja57-L:b3@l>[.fN_cM&_l-r]?]DS7nH)=!8K4+>XJRcBUB.(@Xs\DjfuSPZ<5oL(_M7b3I8AQ%99j)ts2"d_jrG0@b"/J]JWr]o=eTJri%SklH7'KTfFcIYjrd0BdS;XmZe?WcY+96:DU'Gqd*L'g3r[JjAL+d$VCA2Vp3&m<Gq&?QEgdAcY->>g'%i(Ypb"gG]A5JK/Z2Yr(Dfa-q-#eAMU,A?U@Kd[Y4ikF+3<tK(Y(U8MDi#`oCVD:5h$)nG5[e5@c-YPrQJE2NQrYbk^tH2]k#j@^d]Eu0Jk;9TZ7b2W`0BaosM#X&Si;?*XeN8Qj,mQF2eZ#`XNn7XL<.InF<7HgIff#hgRd\nP6RNH<uJY.d/')G?Hh?C@2:h#T+*G/L4L.V/hJnR./Vi/Y:G+j$jkbedUl(Xq@,1]%Pt'i=bbJ_5nr_k+%[B],bl=+bEQO(7r\t_qll/kGEV/R3h?/gP0YmL*VUDfWdTBhO7us>9k.@mQEq.F7$=OClI0:>nfTQ(;ks1hrliqbo@Raq[D.JQ3U=JCIsE=>%Q\a,^K_qjgO_^=;aET4A$N'0l^>b?F)XK:rigDG"5Tc-j;(cECr>5npo_(D_4\0$$.)ciR'HTN:_*+Ou'[eh'd>s'TUtq9o%Vs7\a-'/#?X^TFRP]!.C(k30:L;+?oR;U/:m.\(&e/kjWO]&GCF6F&kK2bET_BranFbh$$?pDU*?[oL2d,\jHqLYu2t?8'H9oM)C.oZ6XE/?t*l*#gl!a\ph+KZTWH&Z\9Dir*UE"S-58QD(:IS=<ueS-+C53S8V1iM2B<-hOcDdY_OE/n\)KNWCT9Y<&g^X)\puTU90H\AH%I)/nro>bGq,ES,;XFanTnd`/8UJ&I%:Y28#^6@/*q`='34:a3BEH4sFL`&s)%FK9;&7I?MN:5AjF<1,*D58.-".VK*o;1F,^d9,^4sUibkV*sPM^rSa]m9iZs_lQFZU>7Z^6o\Wj'3Xo(h!Q?VVYH$2^ohNtB(`4\u^YbYin3rg`:%u-O%BY(]gOLC0dn1+feGf<L<jpmo;K\NQFaknA""uUe&!*oR.@J%Y$rX(F)?O7D(U`u8M?~>endstream
+endobj
+70 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2520
+>>
+stream
+GauHM>Ar7U(4P_U3)?mK^elE2OmO^^@2;Eq6.9ZY]BF-@?pIr'bso/SWAraA^ZSE0bG*JlD*/8r^_1p;pjM=C#Aj<Xo^?o.n?3#.\TP]-@BfiGClMkC%l]DJJ%[>g9^0O?nquV]aKm8C0j%puk1N]240^H:;b4C)_'u0eHBpL2B+Bk?bF(C$/4(1)pfbY!piLL/'Sd(k/9qTk=d62L2(ZJXi`A16/nHlJSC)S%,/pUbrIepOM`nO/EoMAqeFOZm*ko)LR>mYe7I!WE?T8"4WilkA')q%E71;!c;nDDt!J+I@"_t1q?c9aPOuQGh)RSfa)V&ph3J\r9qNUjsH(3*cohW/Q_-I1Ya$H?fk&pk`H9M&)6m.`PZ?T^D)h;Cu@<;+$<YIB2>1_W`\keFo#n2u!6ji"8-%$p=%O-KXDs,44EmU'KEW5ZH4EA-4YiTZSKpn@d%.NnN.7cJj@<Kq`W^E0WfiCMlo2p=fbB>F,0QM6c8hJ,AmqZ#XS]O8AE,&G[I_N.XK`u31#YC]-HWf@oQFDhu%QmYR!>;bJT-4M7EemfSd)HNbQ\,`Q>f&t+;@Nqi#^12;rYJ';J_LR?e+c=6\3bK2"pD(=6r`YME2&FN%RK(T!k/2gI*bZ&A&o:IK9(bUF9_TW@4B;7M6u34j?XJ1P5N+D:pJk^WP9EhH,NXdXq&u3OQ86R"#nWXO\Yi'LV'g>DXLb^],S38+\i%^L&0pgXnXpenb/c,h$Q#79u=%E8[N*K[n'!+!VD+.^P-01#jr6nQ=]/W1j;Dur=H5q)d@fmi$L@&)Zj2W_='[/1^-":?seg^cL^40:hcG:[1.sl^KAO5aI+i#Jt^E"T9=3D/4(c0Froo;;&8t`K%cnK$bm56p8j2C4S8RXjekDN5kMQ`a0-7VdL7/8Yq0?_$6O1TVP/">d\^C2=lP?o>s9G6QEL[//UXY<qiN*[:ZqutM#!7gC@-&fUNPg\cg;hZ>!>a3cG3%CXZ*i9,LZX#3"NPll+YF3Qc'N#d3FDtBlSe=XKP\7I&h4oAq='\qO$4Rf*Y3WDJbZhL?k?'&>qOm>k82-Q`j2+F!c0]"c:Hs"%846qK2LQ:hD[OhFAA1)7Ef#Ne8J2UQ%LD+@F<KYi^&]ps66h@9\cX3>;=ps%\$S6%_65[h=qBlU[Cb+a/16)<i&*$GgGZ0rbUdF"PgQQglGgAj66Bh07t'n!3LBhD1(Ua)Gf-`.Nu9rau8.I&U$6^kZHK:fnn?:CA\mCs)<M(a,f&;I$h*1XO1BV+t5)W\fb\rZO"bP'q3N=rn`-%*)VU;j#FX]kh[NSb=Qka+b1S$s43`s2r\g4($&=&28h'X_R*NamYZ:((\%4eCkIY6"A*$Mi+=IX"+H5pJU57lCW?$b6qeOPU,>sdc]qd-r_:=0;gJT:L%)m7Aj%?[MGVZ4jG-l#+P.D`gZGheSgZ)Z:\q+*0NH/U3k%2LH$N;V1d`i,WJWMrpYr<j;M51/AA7p0n"S]4"U9j.LEG+b_p!rAUEguXA!'B[;-N6&L6oeF(*3!JC&LN9\#W^0O]jUL*.ateiOXa3LOVq),b6"<@/bg29C'f_eQ(-9lh$sfQ&?Yj'r.O[dX[KEG8?@%rt,qkIai0;DTuCYiL[`D[S6CA6TK"-hYHROCCZ7o:]i.3l/Yqn0LgOAAZn^KZU$bR'WE+\=@$1S;mq.=_5e:_A*"q=1#EX_q%BA4`p&YaNdhXQ`]\J4acLicg';J=7:E7.AEid>[sJfMhiffbkp%sZ=qLfj,)15Bno<Cg#4Y_Pf59;M&t$S*CHBa1APhG>5c)I[$K6Da3(pU@;*:,ThQ9<mMJfUq*<q(6hmikosG;g[eD^jdo&;5*BUGO1?I/a".-lR[!D:XgY?L+-^RH5<WL[`ogK)R);6SVI=X'CHBRLUiO>t6jsn.HG]?95+DCBTIi)d#fW7rkh&7f%Gsl/u]s4^W8nk(PG[('p%%5%FEB]\k#G1YKo$[K+Oo:qC4J2)$Icm`f'VKTumt4V,hY7l\o_TG&m\k2YHDVY\]4K9!0`=Lj1D9m0]p.-pa'j]e^I.]^%,L4bO++%aPsR<HI=Q?!/']pO2=J\+FUZF^ZlJQh;28VN7h/qFDAnBhTXr-tdZe*S1]%/^T=NZ3J@Xc8ALW,S8`WW*F2dk]c1,I2"YF04n`0GW3YVDDfPZpGH#Wcp*U!$@SQfe\.'OZpp4Ri,oq1@0N4RS'97<g>PT[81d$)$!Yt%5aYJ)h4>o1u2Wp$>f#&eb-"/(=Nn/FfM/;/q/Q8PI5j&AL?qk$iD5M>LO(+a-d5`>gi'Z[K5G8,"'_V!Ru/$7)>mULd(^H%`6jqnpud+scpbZ1\\$_nmi.i)NB9,B*M%M!pF[6#bMB5?\:e7^5l;+jIuD`0YdaH4+]@/dW/WfRkul[Z'>`IIr]gZdeRj0Fl]@NPP[\'`$'LDSh3ZAR([l1t4^WIl4;6l+l)+SY-$(%dP_DsugUh%j`Q'QT1^WLIm0EPqr$-Ti#e%oKmo;(10So:&Euoma+6,l%~>endstream
+endobj
+71 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 537
+>>
+stream
+GauI195g=S'SZ;Q/'`0=AR#WPO(G@S2Q>3)F:fr@%sYl)fYf[:dpHIO7l?^C;PZpI,r#("TBkrb.0@!BoIN)^;h5Ig'Jr3t"H?!3iZ:%tk'=:D17uWZZG]>!"DJX(`&(8Abe;J5T4QBW5<p%XI6s)ZbUF`.BLXG.%blT%<_;hc],-cCLMqo_HtID,m5l$>;7uW4c;gU+cmVXrW2+(6&+5m%E=slU;qF-)''esuMR=W0c+M!5)bdo<V[B;tCM]VV3m0VP20uDjj$+h:_mWojmWOXNMO#3G9M/l9i+Nk+GX_*6F5Ak]KTbOVn!W;QKZ%e1U2(#:e#6-\2HgQ4"(@0BrZV'H@W+]UC//*Fn95tKr*MY+s)#ZM_W$0tb_fT1^(DXql*'P8;=UEC1TkTM-aW0T%*)e\;r68/C$*4!j&PKG<mnVb0auqXnQPPmPGj0M596#XWB/VBD0rhqPLTif!l"[6;92@hY5o(*D[kpMd#X[,Jf43CQ/(arhR7%5]&VV5'09-5(QdG"T?ZgN&2q9'b`j'b~>endstream
 endobj
 xref
-0 15
+0 72
 0000000000 65535 f 
-0000000015 00000 n 
-0000000064 00000 n 
-0000000148 00000 n 
-0000000218 00000 n 
-0000000293 00000 n 
-0000003819 00000 n 
-0000003955 00000 n 
-0000007773 00000 n 
-0000007909 00000 n 
-0000011484 00000 n 
-0000011621 00000 n 
-0000015069 00000 n 
-0000015207 00000 n 
-0000017394 00000 n 
+0000000061 00000 n 
+0000000124 00000 n 
+0000000231 00000 n 
+0000000343 00000 n 
+0000000491 00000 n 
+0000000639 00000 n 
+0000000787 00000 n 
+0000000935 00000 n 
+0000001083 00000 n 
+0000001231 00000 n 
+0000001380 00000 n 
+0000001529 00000 n 
+0000001678 00000 n 
+0000001827 00000 n 
+0000001976 00000 n 
+0000002125 00000 n 
+0000002274 00000 n 
+0000002423 00000 n 
+0000002572 00000 n 
+0000002721 00000 n 
+0000002870 00000 n 
+0000003019 00000 n 
+0000003168 00000 n 
+0000003317 00000 n 
+0000003466 00000 n 
+0000003615 00000 n 
+0000003764 00000 n 
+0000003913 00000 n 
+0000004062 00000 n 
+0000004211 00000 n 
+0000004360 00000 n 
+0000004509 00000 n 
+0000004658 00000 n 
+0000004807 00000 n 
+0000004956 00000 n 
+0000005105 00000 n 
+0000005550 00000 n 
+0000005656 00000 n 
+0000005862 00000 n 
+0000005978 00000 n 
+0000006184 00000 n 
+0000006390 00000 n 
+0000006596 00000 n 
+0000006802 00000 n 
+0000007008 00000 n 
+0000007095 00000 n 
+0000007403 00000 n 
+0000007478 00000 n 
+0000007583 00000 n 
+0000007693 00000 n 
+0000007799 00000 n 
+0000007906 00000 n 
+0000008013 00000 n 
+0000008150 00000 n 
+0000008264 00000 n 
+0000008387 00000 n 
+0000008496 00000 n 
+0000008618 00000 n 
+0000008730 00000 n 
+0000008859 00000 n 
+0000008969 00000 n 
+0000009086 00000 n 
+0000009199 00000 n 
+0000009300 00000 n 
+0000009403 00000 n 
+0000010400 00000 n 
+0000012817 00000 n 
+0000015664 00000 n 
+0000018122 00000 n 
+0000021023 00000 n 
+0000023635 00000 n 
 trailer
-<< /Size 15 /Root 1 0 R >>
+<<
+/ID 
+[<706bb06e72cc7e21d34bf7732c076554><706bb06e72cc7e21d34bf7732c076554>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 46 0 R
+/Root 45 0 R
+/Size 72
+>>
 startxref
-17532
+24263
 %%EOF

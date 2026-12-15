@@ -1,18 +1,15 @@
-# GeoDigitizer Lite Docs
+# TectoniQ-Lite documentation
 
-Questa cartella contiene la documentazione del plugin in formato finale e in formato sorgente.
+- `GeoDigitizerLite_Help.pdf`: user manual, opened by the `Help` button of the plugin. Built from `GeoDigitizerLite_Help.md`.
+- `DATABASE_COMPATIBILITY.md`: for developers, how TectoniQ-Lite shares the database with TectoniQ-3D and which files are copies.
+- `GeoDigitizerLite_Plugin_Structure_Report.md` / `.docx` and `TECTONIQ_LITE_REFACTOR_PLAN.md`: historical documents. They describe the plugin before version 0.2.
 
-File principali:
-- `GeoDigitizerLite_Help.pdf`: manuale utente destinato al pulsante `Help` del plugin.
-- `GeoDigitizerLite_Plugin_Structure_Report.docx`: report tecnico sulla struttura del plugin, pensato come base per una pubblicazione o una relazione formale.
+## Rebuilding the manual
 
-File sorgente:
-- `GeoDigitizerLite_Help.md`: testo sorgente del manuale utente.
-- `GeoDigitizerLite_Plugin_Structure_Report.md`: testo sorgente del report tecnico.
-- `generate_docs.py`: script locale che genera PDF e DOCX senza dipendenze esterne.
+Edit `GeoDigitizerLite_Help.md`, then run from the plugin folder with the Python of QGIS, which includes ReportLab:
 
-Rigenerazione:
-- eseguire `.venv\Scripts\python.exe docs\generate_docs.py` dalla cartella del plugin
+```
+"C:\Program Files\QGIS 3.44.16\bin\python-qgis-ltr.bat" docs\generate_docs.py
+```
 
-Nota:
-- il contenuto e stato ricostruito sulla base del codice corrente del plugin, con particolare attenzione a `dock_widget.py`, `core_logic.py`, `map_tools.py` e `geo_section_digitizer.py`.
+Add `--report` to rebuild the DOCX of the structure report too.

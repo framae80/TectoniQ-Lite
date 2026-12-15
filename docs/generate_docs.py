@@ -3,7 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-import textwrap
+import re
+import sys
 import xml.sax.saxutils as saxutils
 import zipfile
 
@@ -47,7 +48,7 @@ def parse_markdown(path: Path) -> list[Block]:
             flush_paragraph()
             blocks.append(Block("bullet", stripped[2:].strip()))
             continue
-        if stripped[:2].isdigit() and len(stripped) > 2 and stripped[1] == "." and stripped[2] == " ":
+        if re.match(r"\d+\. ", stripped):
             flush_paragraph()
             blocks.append(Block("numbered", stripped))
             continue
@@ -57,159 +58,91 @@ def parse_markdown(path: Path) -> list[Block]:
     return blocks
 
 
-def wrap_block_text(text: str, width: int, initial_indent: str = "", subsequent_indent: str = "") -> list[str]:
-    return textwrap.wrap(
-        text,
-        width=width,
-        break_long_words=False,
-        break_on_hyphens=False,
-        initial_indent=initial_indent,
-        subsequent_indent=subsequent_indent,
-    ) or [initial_indent.rstrip()]
-
-
-def pdf_escape(text: str) -> str:
-    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-
-
-def build_pdf_pages(blocks: list[Block]) -> list[str]:
-    page_width = 595
-    page_height = 842
-    left = 52
-    right = 52
-    top = 60
-    bottom = 55
-    usable_width = page_width - left - right
-
-    styles = {
-        "heading1": {"font": "F2", "size": 18, "leading": 24, "space_before": 4, "space_after": 8},
-        "heading2": {"font": "F2", "size": 14, "leading": 18, "space_before": 8, "space_after": 4},
-        "heading3": {"font": "F2", "size": 12, "leading": 16, "space_before": 6, "space_after": 2},
-        "paragraph": {"font": "F1", "size": 10.5, "leading": 14, "space_before": 0, "space_after": 6},
-        "bullet": {"font": "F1", "size": 10.5, "leading": 14, "space_before": 0, "space_after": 2},
-        "numbered": {"font": "F1", "size": 10.5, "leading": 14, "space_before": 0, "space_after": 2},
-    }
-
-    pages: list[str] = []
-    current_commands: list[str] = []
-    y = page_height - top
-
-    def new_page() -> None:
-        nonlocal current_commands, y
-        if current_commands:
-            pages.append("\n".join(current_commands))
-        current_commands = []
-        y = page_height - top
-
-    def ensure_room(lines_needed: int, leading: float, before: float, after: float) -> None:
-        nonlocal y
-        needed = before + (lines_needed * leading) + after
-        if y - needed < bottom:
-            new_page()
-
-    def add_line(text: str, font: str, size: float, x: float, y_pos: float) -> None:
-        current_commands.append(f"BT /{font} {size:.2f} Tf {x:.2f} {y_pos:.2f} Td ({pdf_escape(text)}) Tj ET")
-
-    for block in blocks:
-        if block.kind == "heading":
-            key = "heading1" if block.level <= 1 else "heading2" if block.level == 2 else "heading3"
-            style = styles[key]
-            approx_width = max(20, int(usable_width / (style["size"] * 0.58)))
-            lines = wrap_block_text(block.text, approx_width)
-            ensure_room(len(lines), style["leading"], style["space_before"], style["space_after"])
-            y -= style["space_before"]
-            for line in lines:
-                add_line(line, style["font"], style["size"], left, y)
-                y -= style["leading"]
-            y -= style["space_after"]
+def inline_markup(text: str) -> str:
+    """Markdown **bold**, *italic* and `code` as ReportLab paragraph markup."""
+    out = []
+    for index, part in enumerate(text.split("`")):
+        part = saxutils.escape(part)
+        if index % 2:
+            out.append(f'<font face="Courier" size="9">{part}</font>')
             continue
+        out.append(part)
+    joined = "".join(out)
+    codes: list[str] = []
 
-        if block.kind == "bullet":
-            style = styles["bullet"]
-            approx_width = max(30, int((usable_width - 14) / (style["size"] * 0.55)))
-            lines = wrap_block_text(block.text, approx_width, initial_indent="- ", subsequent_indent="  ")
-            ensure_room(len(lines), style["leading"], style["space_before"], style["space_after"])
-            y -= style["space_before"]
-            for line in lines:
-                add_line(line, style["font"], style["size"], left + 6, y)
-                y -= style["leading"]
-            y -= style["space_after"]
-            continue
+    def keep(match: re.Match) -> str:  # asterisks inside code are not markup
+        codes.append(match.group(0))
+        return f"\x00{len(codes) - 1}\x00"
 
-        key = "numbered" if block.kind == "numbered" else "paragraph"
-        style = styles[key]
-        approx_width = max(35, int(usable_width / (style["size"] * 0.55)))
-        lines = wrap_block_text(block.text, approx_width)
-        ensure_room(len(lines), style["leading"], style["space_before"], style["space_after"])
-        y -= style["space_before"]
-        for line in lines:
-            add_line(line, style["font"], style["size"], left, y)
-            y -= style["leading"]
-        y -= style["space_after"]
-
-    if current_commands:
-        pages.append("\n".join(current_commands))
-    return pages
+    joined = re.sub(r"<font.*?</font>", keep, joined)
+    joined = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", joined)
+    joined = re.sub(r"\*(.+?)\*", r"<i>\1</i>", joined)
+    return re.sub("\x00(\\d+)\x00", lambda m: codes[int(m.group(1))], joined)
 
 
 def write_pdf(path: Path, blocks: list[Block]) -> None:
-    page_width = 595
-    page_height = 842
-    page_streams = build_pdf_pages(blocks)
+    """Manual as PDF, with linked contents, bookmarks and page numbers.
 
-    objects: list[bytes | None] = [None, None, None, None]
-    font_regular_id = 3
-    font_bold_id = 4
-    page_ids: list[int] = []
+    Needs ReportLab, which the QGIS Windows installer includes; the plugin itself does not use it.
+    """
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import BaseDocTemplate, Frame, PageBreak, PageTemplate, Paragraph, Spacer
+    from reportlab.platypus.tableofcontents import TableOfContents
 
-    for stream in page_streams:
-        stream_bytes = stream.encode("ascii", errors="replace")
-        content_obj = len(objects) + 1
-        objects.append(
-            b"<< /Length "
-            + str(len(stream_bytes)).encode("ascii")
-            + b" >>\nstream\n"
-            + stream_bytes
-            + b"\nendstream"
-        )
-        page_obj = len(objects) + 1
-        page_ids.append(page_obj)
-        objects.append(
-            (
-                f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {page_width} {page_height}] "
-                f"/Resources << /Font << /F1 {font_regular_id} 0 R /F2 {font_bold_id} 0 R >> >> "
-                f"/Contents {content_obj} 0 R >>"
-            ).encode("ascii")
-        )
+    dark = HexColor("#17324a")
+    body = ParagraphStyle("body", fontName="Helvetica", fontSize=10, leading=14, spaceAfter=6)
+    item = ParagraphStyle("item", parent=body, leftIndent=14, bulletIndent=3, spaceAfter=3)
+    title = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=22, leading=28, textColor=dark, spaceAfter=4)
+    heading = ParagraphStyle("heading", fontName="Helvetica-Bold", fontSize=14, leading=18, textColor=dark,
+                             spaceBefore=12, spaceAfter=5, keepWithNext=1)
+    doc_title = next(block.text for block in blocks if block.kind == "heading" and block.level == 1)
 
-    kids = " ".join(f"{page_id} 0 R" for page_id in page_ids)
-    objects[0] = b"<< /Type /Catalog /Pages 2 0 R >>"
-    objects[1] = f"<< /Type /Pages /Count {len(page_ids)} /Kids [{kids}] >>".encode("ascii")
-    objects[2] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
-    objects[3] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"
+    class Manual(BaseDocTemplate):
+        def afterFlowable(self, flowable):
+            key = getattr(flowable, "section_key", None)
+            if key:
+                self.canv.bookmarkPage(key)
+                self.canv.addOutlineEntry(flowable.getPlainText(), key, level=0)
+                self.notify("TOCEntry", (0, flowable.getPlainText(), self.page, key))
 
-    pdf = bytearray()
-    pdf.extend(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
-    offsets = [0]
-    for idx, obj in enumerate(objects, start=1):
-        offsets.append(len(pdf))
-        pdf.extend(f"{idx} 0 obj\n".encode("ascii"))
-        pdf.extend(obj or b"")
-        pdf.extend(b"\nendobj\n")
+    def footer(canvas, doc):
+        canvas.saveState()
+        canvas.setFont("Helvetica", 8)
+        canvas.setFillColor(HexColor("#5c6b78"))
+        canvas.drawString(20 * mm, 11 * mm, doc_title)
+        canvas.drawRightString(A4[0] - 20 * mm, 11 * mm, str(doc.page))
+        canvas.restoreState()
 
-    xref_pos = len(pdf)
-    pdf.extend(f"xref\n0 {len(objects) + 1}\n".encode("ascii"))
-    pdf.extend(b"0000000000 65535 f \n")
-    for offset in offsets[1:]:
-        pdf.extend(f"{offset:010d} 00000 n \n".encode("ascii"))
-    pdf.extend(
-        (
-            f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\n"
-            f"startxref\n{xref_pos}\n%%EOF\n"
-        ).encode("ascii")
-    )
+    doc = Manual(str(path), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm,
+                 bottomMargin=20 * mm, title=doc_title, author="SismoLab-3D (F. Maesano)")
+    doc.addPageTemplates(PageTemplate("page", [Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")],
+                                      onPage=footer))
+    contents = TableOfContents(dotsMinLevel=0)
+    contents.levelStyles = [ParagraphStyle("toc", fontName="Helvetica", fontSize=10.5, leading=17)]
 
-    path.write_bytes(pdf)
+    story, section = [], 0
+    for block in blocks:
+        text = inline_markup(block.text)
+        if block.kind == "heading" and block.level <= 1:
+            story.append(Paragraph(text, title))
+        elif block.kind == "heading":
+            section += 1
+            if section == 1:
+                story += [Spacer(1, 10), contents, PageBreak()]
+            flowable = Paragraph(text, heading)
+            flowable.section_key = f"section-{section}"
+            story.append(flowable)
+        elif block.kind == "bullet":
+            story.append(Paragraph(text, item, bulletText="\u2022"))
+        elif block.kind == "numbered":
+            number, rest = text.split(" ", 1)
+            story.append(Paragraph(rest, item, bulletText=number))
+        else:
+            story.append(Paragraph(text, body))
+    doc.multiBuild(story)
 
 
 def xml_text(text: str) -> str:
@@ -336,12 +269,12 @@ def write_docx(path: Path, blocks: list[Block], title: str) -> None:
 
 
 def main() -> None:
-    help_blocks = parse_markdown(HELP_MD)
-    report_blocks = parse_markdown(REPORT_MD)
-    write_pdf(HELP_PDF, help_blocks)
-    write_docx(REPORT_DOCX, report_blocks, "GeoDigitizer Lite - Plugin Structure Report")
+    """Build the Help PDF; with ``--report`` also the DOCX of the structure report."""
+    write_pdf(HELP_PDF, parse_markdown(HELP_MD))
     print(f"Generated: {HELP_PDF.name}")
-    print(f"Generated: {REPORT_DOCX.name}")
+    if "--report" in sys.argv[1:]:
+        write_docx(REPORT_DOCX, parse_markdown(REPORT_MD), "GeoDigitizer Lite - Plugin Structure Report")
+        print(f"Generated: {REPORT_DOCX.name}")
 
 
 if __name__ == "__main__":
