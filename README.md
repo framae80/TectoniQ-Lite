@@ -59,7 +59,7 @@ Developers: see [DATABASE_COMPATIBILITY.md](docs/DATABASE_COMPATIBILITY.md).
 
 ## Licence
 
-To be defined. Until a licence is added, please contact the author before reusing or redistributing the code.
+TectoniQ-Lite is free software, released under the [GNU General Public License, version 3 (GPL-3.0)](LICENSE). You may use, study, change and redistribute it under the terms of that licence. If you distribute a modified version, it must be released under the same licence with its source code. The software comes with no warranty.
 
 ## Contact
 

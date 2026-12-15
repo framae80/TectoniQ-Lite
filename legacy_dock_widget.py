@@ -693,7 +693,8 @@ class GeoSectionDigitizerDock(QDockWidget):
             f"Author: {metadata['author']}\n"
             f"Version: {metadata['version']}\n"
             f"Year: {metadata['year']}\n"
-            "License: [to be defined]\n\n"
+            "License: GNU General Public License, version 3 (GPL-3.0).\n"
+            "This program comes with no warranty. See the LICENSE file in the plugin folder.\n\n"
             "Short description:\n"
             f"{metadata['description']}"
         )
